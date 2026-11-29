@@ -595,7 +595,7 @@ void player_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damag
 }
 
 //=======================================================================
-
+//RYAN AREA TO PUT PERSISTANT STUFF LIKE STATS???
 /*
 ==============
 InitClientPersistant
@@ -615,8 +615,10 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.inventory[client->pers.selected_item] = 1;
 
 	client->pers.weapon = item;
+	//Ryan mod stats here?
+	client->pers.vigor = 2;
 
-	client->pers.health			= 100;
+	client->pers.health			= 100 * client->pers.vigor;
 	client->pers.max_health		= 100;
 
 	client->pers.max_bullets	= 200;
@@ -659,6 +661,9 @@ void SaveClientData (void)
 			continue;
 		game.clients[i].pers.health = ent->health;
 		game.clients[i].pers.max_health = ent->max_health;
+		//ryan mod stats more
+		game.clients[i].pers.vigor = ent->vigor;
+		
 		game.clients[i].pers.savedFlags = (ent->flags & (FL_GODMODE|FL_NOTARGET|FL_POWER_ARMOR));
 		if (coop->value)
 			game.clients[i].pers.score = ent->client->resp.score;
@@ -669,6 +674,9 @@ void FetchClientEntData (edict_t *ent)
 {
 	ent->health = ent->client->pers.health;
 	ent->max_health = ent->client->pers.max_health;
+	//Ryan mod stats more
+	ent->vigor = ent->client->pers.vigor;
+
 	ent->flags |= ent->client->pers.savedFlags;
 	if (coop->value)
 		ent->client->resp.score = ent->client->pers.score;

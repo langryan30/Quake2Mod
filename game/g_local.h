@@ -840,6 +840,8 @@ typedef struct
 	int			health;
 	int			max_health;
 	int			savedFlags;
+	//Ryan possibly add stats here?
+	int vigor;
 
 	int			selected_item;
 	int			inventory[MAX_ITEMS];
@@ -959,6 +961,8 @@ struct gclient_s
 
 	edict_t		*chase_target;		// player we are chasing
 	qboolean	update_chase;		// need to update chase info?
+	//Ryan possibly where add stats
+	
 };
 
 
@@ -1053,6 +1057,9 @@ struct edict_s
 
 	int			health;
 	int			max_health;
+	//Ryan mod stats more??
+	int vigor;
+
 	int			gib_health;
 	int			deadflag;
 	qboolean	show_hostile;
