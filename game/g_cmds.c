@@ -903,7 +903,7 @@ void Cmd_PlayerList_f(edict_t *ent)
 void Cmd_Stats_f(edict_t* ent)
 {
 	if (!ent) return; //|| (!ent->client))
-	gi.centerprintf(ent, "STATS\n\nVigor: %i\n", ent->vigor);//prints to center of console?
+	gi.centerprintf(ent, "STATS\n\nVigor: %i\nEndurance: %i\nMind: %i\nPower: %i\nSkill: %i\nCommunion: %i\n\nDark Essence: %i\n", ent->vigor, ent->endurance, ent->mind, ent->power, ent->skill, ent->communion, ent->darkEssence);//prints to center of console?
 }
 
 void Cmd_Vigor5_f(edict_t* ent)

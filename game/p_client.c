@@ -617,9 +617,16 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.weapon = item;
 	//Ryan mod stats here?
 	client->pers.vigor = 2;
+	client->pers.endurance = 2;
+	client->pers.mind = 2;
+	client->pers.power = 2;
+	client->pers.skill = 2;
+	client->pers.communion = 2;
+	client->pers.darkEssence = 0;
+
 
 	client->pers.health			= 100 * client->pers.vigor;
-	client->pers.max_health		= 100;
+	client->pers.max_health		= 100 * client->pers.vigor;
 
 	client->pers.max_bullets	= 200;
 	client->pers.max_shells		= 100;
@@ -663,6 +670,12 @@ void SaveClientData (void)
 		game.clients[i].pers.max_health = ent->max_health;
 		//ryan mod stats more
 		game.clients[i].pers.vigor = ent->vigor;
+		game.clients[i].pers.endurance = ent->endurance;
+		game.clients[i].pers.mind = ent->mind;
+		game.clients[i].pers.power = ent->power;
+		game.clients[i].pers.skill = ent->skill;
+		game.clients[i].pers.communion = ent->communion;
+		game.clients[i].pers.darkEssence = ent->darkEssence;
 		
 		game.clients[i].pers.savedFlags = (ent->flags & (FL_GODMODE|FL_NOTARGET|FL_POWER_ARMOR));
 		if (coop->value)
@@ -676,6 +689,12 @@ void FetchClientEntData (edict_t *ent)
 	ent->max_health = ent->client->pers.max_health;
 	//Ryan mod stats more
 	ent->vigor = ent->client->pers.vigor;
+	ent->endurance = ent->client->pers.endurance;
+	ent->mind = ent->client->pers.mind;
+	ent->power = ent->client->pers.power;
+	ent->skill = ent->client->pers.skill;
+	ent->communion = ent->client->pers.communion;
+	ent->darkEssence = ent->client->pers.darkEssence;
 
 	ent->flags |= ent->client->pers.savedFlags;
 	if (coop->value)

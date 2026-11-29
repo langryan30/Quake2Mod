@@ -842,6 +842,13 @@ typedef struct
 	int			savedFlags;
 	//Ryan possibly add stats here?
 	int vigor;
+	int endurance;
+	int mind;
+	int power;
+	int skill;
+	int communion;
+	//Souls/upgrade
+	int darkEssence;
 
 	int			selected_item;
 	int			inventory[MAX_ITEMS];
@@ -1059,6 +1066,12 @@ struct edict_s
 	int			max_health;
 	//Ryan mod stats more??
 	int vigor;
+	int endurance;
+	int mind;
+	int power;
+	int skill;
+	int communion;
+	int darkEssence;
 
 	int			gib_health;
 	int			deadflag;
