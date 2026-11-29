@@ -902,9 +902,9 @@ void Cmd_PlayerList_f(edict_t *ent)
 //Ryan commands
 void Cmd_Stats_f(edict_t* ent)
 {
-	if (!ent) return //|| (!ent->client))
+	if (!ent) return; //|| (!ent->client))
 
-	gi.centerprintf(ent, "STATS\n\nVigor: %i\n", 1);//prints to center of console?
+	gi.centerprintf(ent, "STATS\n\nVigor: %i\n", ent->vigor);//prints to center of console?
 
 }
 
