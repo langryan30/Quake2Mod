@@ -898,7 +898,18 @@ void Cmd_PlayerList_f(edict_t *ent)
 	}
 	gi.cprintf(ent, PRINT_HIGH, "%s", text);
 }
-
+//Ryan add commands
+void Cmd_Cast_f(edict_t* ent)
+{
+	vec3_t dir;
+	if ((!ent) || (!ent->client)) return;
+	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
+	fire_bfg(ent, ent->s.origin, dir, 100, 100, 25);
+	gi.cprintf(ent, PRINT_HIGH, "Casted a spell");//prints to console?
+	gi.centerprintf(ent, "Casted a spell");//prints to center of console?
+	gi.dprintf("Cast a spell");
+	gi.bprintf(PRINT_HIGH, "Cast a spell yes");
+}
 
 /*
 =================
@@ -987,6 +998,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_Wave_f (ent);
 	else if (Q_stricmp(cmd, "playerlist") == 0)
 		Cmd_PlayerList_f(ent);
+	else if (Q_stricmp(cmd, "cast") == 0)//Ryan test commands
+		Cmd_Cast_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
