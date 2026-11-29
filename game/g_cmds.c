@@ -899,6 +899,14 @@ void Cmd_PlayerList_f(edict_t *ent)
 	gi.cprintf(ent, PRINT_HIGH, "%s", text);
 }
 
+//Ryan commands
+void Cmd_Stats_f(edict_t* ent)
+{
+	if (!ent) return //|| (!ent->client))
+
+	gi.centerprintf(ent, "STATS\n\nVigor: %i\n", 1);//prints to center of console?
+
+}
 
 /*
 =================
@@ -987,6 +995,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_Wave_f (ent);
 	else if (Q_stricmp(cmd, "playerlist") == 0)
 		Cmd_PlayerList_f(ent);
+	else if (Q_stricmp(cmd, "stats") == 0)
+		Cmd_Stats_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
