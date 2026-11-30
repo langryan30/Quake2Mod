@@ -968,7 +968,8 @@ struct gclient_s
 
 	edict_t		*chase_target;		// player we are chasing
 	qboolean	update_chase;		// need to update chase info?
-	//Ryan possibly where add stats
+	//Ryan possibly where add stats, added after other stuff
+	//int darkEssence;
 	
 };
 
