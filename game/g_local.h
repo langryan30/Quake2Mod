@@ -269,6 +269,7 @@ typedef struct gitem_s
 //
 typedef struct
 {
+	//Ryan mod here stats?
 	char		helpmessage1[512];
 	char		helpmessage2[512];
 	int			helpchanged;	// flash F1 icon if non 0, play sound
@@ -291,6 +292,16 @@ typedef struct
 	int			num_items;
 
 	qboolean	autosaved;
+	int init;
+	int vigor;
+	int endurance;
+	int mind;
+	int power;
+	int skill;
+	int communion;
+	int darkEssence;
+	int upgradeMult;
+
 } game_locals_t;
 
 
@@ -448,7 +459,7 @@ typedef struct
 } monsterinfo_t;
 
 
-
+//Ryan use this to reference stats?
 extern	game_locals_t	game;
 extern	level_locals_t	level;
 extern	game_import_t	gi;
@@ -825,6 +836,18 @@ void GetChaseTarget(edict_t *ent);
 #define	ANIM_DEATH		5
 #define	ANIM_REVERSE	6
 
+//Ryan add struct with stats
+typedef struct
+{
+	int init;
+	int vigor;
+	int endurance;
+	int mind;
+	int power;
+	int skill;
+	int communion;
+	int darkEssence;
+}PlayerStats;
 
 // client data that stays across multiple level loads
 typedef struct
@@ -841,6 +864,9 @@ typedef struct
 	int			max_health;
 	int			savedFlags;
 	//Ryan possibly add stats here?
+	/**/
+	int init;
+	
 	int vigor;
 	int endurance;
 	int mind;
@@ -849,6 +875,7 @@ typedef struct
 	int communion;
 	//Souls/upgrade
 	int darkEssence;
+	PlayerStats stats;
 
 	int			selected_item;
 	int			inventory[MAX_ITEMS];
@@ -894,6 +921,8 @@ struct gclient_s
 
 	// private to game
 	client_persistant_t	pers;
+	//Ryan add for local?
+	game_locals_t forStats;
 	client_respawn_t	resp;
 	pmove_state_t		old_pmove;	// for detecting out-of-pmove changes
 
@@ -969,8 +998,14 @@ struct gclient_s
 	edict_t		*chase_target;		// player we are chasing
 	qboolean	update_chase;		// need to update chase info?
 	//Ryan possibly where add stats, added after other stuff
+	//int darkEssence;
+	int vigor;
+	int endurance;
+	int mind;
+	int power;
+	int skill;
+	int communion;
 	int darkEssence;
-	
 };
 
 
@@ -1073,6 +1108,7 @@ struct edict_s
 	int skill;
 	int communion;
 	int darkEssence;
+	int init;
 
 	int			gib_health;
 	int			deadflag;

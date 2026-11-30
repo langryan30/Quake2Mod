@@ -1146,7 +1146,9 @@ void soldier_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int dama
 
 	//Ryan add dark essence on death
 	//attacker->client->pers.darkEssence += 200;
-	attacker->client->pers.darkEssence += 200;
+	//attacker->client->darkEssence += 200;
+	//attacker->client->darkEssence += 200;
+	game.darkEssence += 200;
 	gi.centerprintf(attacker, "Dark essence absorbed: %i\n", 200);
 	
 	int		n;

@@ -606,6 +606,14 @@ but is called after each death and level change in deathmatch
 */
 void InitClientPersistant (gclient_t *client)
 {
+	//Ryan add PlayerStats typestruct
+	PlayerStats stats = { 0 };
+	if (client->pers.stats.init)
+	{
+		memcpy(&stats, &client->pers.stats, sizeof(PlayerStats));
+	}
+	
+	gi.dprintf("Init first: ", client->pers.stats.init);
 	gitem_t		*item;
 
 	memset (&client->pers, 0, sizeof(client->pers));
@@ -616,17 +624,27 @@ void InitClientPersistant (gclient_t *client)
 
 	client->pers.weapon = item;
 	//Ryan mod stats here?
-	client->pers.vigor = 2;
-	client->pers.endurance = 2;
-	client->pers.mind = 2;
-	client->pers.power = 2;
-	client->pers.skill = 2;
-	client->pers.communion = 2;
-	client->pers.darkEssence = 10;
 
 
-	client->pers.health			= 100 * client->pers.vigor;
-	client->pers.max_health		= 100 * client->pers.vigor;
+	if (client->pers.stats.init)//stats.init
+	{
+		memcpy(&client->pers.stats, &stats, sizeof(PlayerStats));
+	}
+	else
+	{
+		client->pers.stats.init = 1;
+		client->pers.stats.vigor = 2;
+		client->pers.stats.endurance = 2;
+		client->pers.stats.mind = 2;
+		client->pers.stats.power = 2;
+		client->pers.stats.skill = 2;
+		client->pers.stats.communion = 2;
+		client->pers.stats.darkEssence = 10;
+	}
+
+
+	client->pers.health			= 100 * (game.vigor+1);
+	client->pers.max_health		= 100 * (game.vigor + 1);
 
 	client->pers.max_bullets	= 200;
 	client->pers.max_shells		= 100;
@@ -636,6 +654,7 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.max_slugs		= 50;
 
 	client->pers.connected = true;
+	gi.dprintf("Persistent stats made");
 }
 
 
@@ -669,13 +688,15 @@ void SaveClientData (void)
 		game.clients[i].pers.health = ent->health;
 		game.clients[i].pers.max_health = ent->max_health;
 		//ryan mod stats more
-		game.clients[i].pers.vigor = ent->vigor;
-		game.clients[i].pers.endurance = ent->endurance;
-		game.clients[i].pers.mind = ent->mind;
-		game.clients[i].pers.power = ent->power;
-		game.clients[i].pers.skill = ent->skill;
-		game.clients[i].pers.communion = ent->communion;
-		game.clients[i].pers.darkEssence = ent->darkEssence;
+		game.clients[i].pers.stats.init = ent->init;
+		game.clients[i].pers.stats.vigor = ent->vigor;
+		gi.dprintf("Init second: %i", game.clients[i].pers.stats.init);
+		game.clients[i].pers.stats.endurance = ent->endurance;
+		game.clients[i].pers.stats.mind = ent->mind;
+		game.clients[i].pers.stats.power = ent->power;
+		game.clients[i].pers.stats.skill = ent->skill;
+		game.clients[i].pers.stats.communion = ent->communion;
+		game.clients[i].pers.stats.darkEssence = ent->darkEssence;
 		
 		game.clients[i].pers.savedFlags = (ent->flags & (FL_GODMODE|FL_NOTARGET|FL_POWER_ARMOR));
 		if (coop->value)
@@ -685,16 +706,18 @@ void SaveClientData (void)
 
 void FetchClientEntData (edict_t *ent)
 {
-	ent->health = ent->client->pers.health;
-	ent->max_health = ent->client->pers.max_health;
+	ent->health = ent->client->pers.health * (game.vigor + 1);
+	ent->max_health = ent->client->pers.max_health * (game.vigor + 1);
 	//Ryan mod stats more
-	ent->vigor = ent->client->pers.vigor;
-	ent->endurance = ent->client->pers.endurance;
-	ent->mind = ent->client->pers.mind;
-	ent->power = ent->client->pers.power;
-	ent->skill = ent->client->pers.skill;
-	ent->communion = ent->client->pers.communion;
-	ent->darkEssence = ent->client->pers.darkEssence;
+	ent->init = ent->client->pers.stats.init;
+	gi.dprintf("Init third: %i", ent->client->pers.stats.init);
+	ent->vigor = ent->client->pers.stats.vigor;
+	ent->endurance = ent->client->pers.stats.endurance;
+	ent->mind = ent->client->pers.stats.mind;
+	ent->power = ent->client->pers.stats.power;
+	ent->skill = ent->client->pers.stats.skill;
+	ent->communion = ent->client->pers.stats.communion;
+	ent->darkEssence = ent->client->pers.stats.darkEssence;
 
 	ent->flags |= ent->client->pers.savedFlags;
 	if (coop->value)
@@ -1123,6 +1146,12 @@ a deathmatch.
 */
 void PutClientInServer (edict_t *ent)
 {
+	//Ryan mod
+	/*
+	PlayerStats stats;
+	memcpy(&stats, &client->pers.stats, sizeof(PlayerStats));
+	*/
+
 	vec3_t	mins = {-16, -16, -24};
 	vec3_t	maxs = {16, 16, 32};
 	int		index;

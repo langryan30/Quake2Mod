@@ -906,7 +906,7 @@ void Cmd_Stats_f(edict_t* ent)
 	//gi.centerprintf(ent, "STATS\n\nVigor: %i\n", ent->client->pers.vigor);
 	//gi.centerprintf(ent, "STATS\nVigor: %i\nEndurance: %i\n", ent->client->pers.vigor, ent->client->pers.endurance);
 	//gi.centerprintf(ent, "STATS\nVigor: %i\nEndurance: %i\nMind: %i\n", ent->client->pers.vigor, ent->client->pers.endurance, ent->client->pers.mind);
-	gi.centerprintf(ent, "STATS\nVIG:%i END:%i M:%i POW:%i SKL:%i COM:%i DE:%i\n", ent->client->pers.vigor, ent->client->pers.endurance, ent->client->pers.mind, ent->client->pers.power, ent->client->pers.skill, ent->client->pers.communion, ent->client->pers.darkEssence);//prints to center of console?
+	gi.centerprintf(ent, "STATS\nVIG:%i EN:%i M:%i POW:%i SKL:%i COM:%i DE:%i\n", game.vigor, game.endurance, game.mind, game.power, game.skill, game.communion, game.darkEssence);//ent->client->pers.communion
 }
 
 void Cmd_Vigor5_f(edict_t* ent)
@@ -916,6 +916,21 @@ void Cmd_Vigor5_f(edict_t* ent)
 	ent->health = 100 * ent->client->pers.vigor;
 	ent->max_health = 100 * ent->client->pers.vigor;
 	gi.centerprintf(ent, "New Vigor: %i\n", ent->client->pers.vigor);//prints to center of console?
+}
+void Cmd_UpgradeVig_f(edict_t* ent)
+{
+	if (!ent)return;
+	if ((1 + game.upgradeMult) * 200 <= game.darkEssence) {
+		game.darkEssence -= ((1 + game.upgradeMult) * 200);
+		game.vigor += 1;
+		game.upgradeMult += 1;
+		ent->health = 100 * (game.vigor+1);
+		ent->max_health = 100 * (game.vigor+1);
+		gi.dprintf("Upgraded Vigor!");
+	}
+	else {
+		gi.dprintf("Not enough dark essence to upgrade");
+	}
 }
 
 /*
@@ -1007,8 +1022,20 @@ void ClientCommand (edict_t *ent)
 		Cmd_PlayerList_f(ent);
 	else if (Q_stricmp(cmd, "stats") == 0)
 		Cmd_Stats_f(ent);
-	else if (Q_stricmp(cmd, "vigor5") == 0)
-		Cmd_Vigor5_f(ent);
+	else if (Q_stricmp(cmd, "upgradeVigor") == 0)
+		Cmd_UpgradeVig_f(ent);
+	/*
+	else if (Q_stricmp(cmd, "upgradeEndurance") == 0)
+		Cmd_UpgradeEnd_f(ent);
+	else if (Q_stricmp(cmd, "upgradeMind") == 0)
+		Cmd_UpgradeM_f(ent);
+	else if (Q_stricmp(cmd, "upgradePower") == 0)
+		Cmd_UpgradePow_f(ent);
+	else if (Q_stricmp(cmd, "upgradeSkill") == 0)
+		Cmd_UpgradeSk_f(ent);
+	else if (Q_stricmp(cmd, "upgradeCommunion") == 0)
+		Cmd_UpgradeCom_f(ent);
+	*/
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

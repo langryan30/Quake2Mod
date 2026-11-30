@@ -288,7 +288,7 @@ void ED_CallSpawn (edict_t *ent)
 	}
 
 	// check item spawn functions
-	for (i=0,item=itemlist ; i<game.num_items ; i++,item++)
+	for (i=0,item=itemlist ; i<game.num_items ; i++,item++)//item = pointer, is start of pointer list
 	{
 		if (!item->classname)
 			continue;
@@ -526,6 +526,7 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 	float		skill_level;
 	//Ryan add spawn message? Doesnt work
 	//gi.centerprintf(ent, "Welcome to Quake Souls!");
+	
 
 	skill_level = floor (skill->value);
 	if (skill_level < 0)
