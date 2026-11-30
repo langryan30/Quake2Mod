@@ -906,7 +906,7 @@ void Cmd_Stats_f(edict_t* ent)
 	//gi.centerprintf(ent, "STATS\n\nVigor: %i\n", ent->client->pers.vigor);
 	//gi.centerprintf(ent, "STATS\nVigor: %i\nEndurance: %i\n", ent->client->pers.vigor, ent->client->pers.endurance);
 	//gi.centerprintf(ent, "STATS\nVigor: %i\nEndurance: %i\nMind: %i\n", ent->client->pers.vigor, ent->client->pers.endurance, ent->client->pers.mind);
-	gi.centerprintf(ent, "STATS\n\nVIG:%i  END:%i  M:%i  POW:%i  SKL:%i  COM:%i  DE:%i\n", ent->client->pers.vigor, ent->client->pers.endurance, ent->client->pers.mind, ent->client->pers.power, ent->client->pers.skill, ent->client->pers.communion, ent->client->pers.darkEssence);//prints to center of console?
+	gi.centerprintf(ent, "STATS\nVIG:%i END:%i M:%i POW:%i SKL:%i COM:%i DE:%i\n", ent->client->pers.vigor, ent->client->pers.endurance, ent->client->pers.mind, ent->client->pers.power, ent->client->pers.skill, ent->client->pers.communion, ent->client->pers.darkEssence);//prints to center of console?
 }
 
 void Cmd_Vigor5_f(edict_t* ent)
