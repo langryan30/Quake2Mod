@@ -1143,6 +1143,11 @@ mmove_t soldier_move_death6 = {FRAME_death601, FRAME_death610, soldier_frames_de
 
 void soldier_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, vec3_t point)
 {
+
+	//Ryan add dark essence on death
+	attacker->client->pers.darkEssence += 200;
+	gi.centerprintf(attacker, "Dark essence: %i\n", attacker->client->pers.darkEssence);
+	
 	gi.dprintf("This runs");
 	int		n;
 
@@ -1163,12 +1168,6 @@ void soldier_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int dama
 
 
 // regular death
-
-	//Ryan add dark essence on death
-	attacker->client->pers.darkEssence += 200;
-	gi.centerprintf(attacker, "Dark essence: %i\n", attacker->client->pers.darkEssence);
-
-
 	self->deadflag = DEAD_DEAD;
 	self->takedamage = DAMAGE_YES;
 	self->s.skinnum |= 1;
