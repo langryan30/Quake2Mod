@@ -920,12 +920,12 @@ void Cmd_Vigor5_f(edict_t* ent)
 void Cmd_UpgradeVig_f(edict_t* ent)
 {
 	if (!ent)return;
-	if ((1 + game.upgradeMult) * 200 <= game.darkEssence) {
-		game.darkEssence -= ((1 + game.upgradeMult) * 200);
+	if (game.upgradeMult * 200 <= game.darkEssence) {
+		game.darkEssence -= (game.upgradeMult * 200);
 		game.vigor += 1;
 		game.upgradeMult += 1;
-		ent->health = 100 * (game.vigor+1);
-		ent->max_health = 100 * (game.vigor+1);
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
 		gi.dprintf("Upgraded Vigor!");
 	}
 	else {

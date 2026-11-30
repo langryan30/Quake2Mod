@@ -643,8 +643,8 @@ void InitClientPersistant (gclient_t *client)
 	}
 
 
-	client->pers.health			= 100 * (game.vigor+1);
-	client->pers.max_health		= 100 * (game.vigor + 1);
+	client->pers.health			= 100 * game.vigor;
+	client->pers.max_health		= 100 * game.vigor;
 
 	client->pers.max_bullets	= 200;
 	client->pers.max_shells		= 100;
@@ -655,6 +655,16 @@ void InitClientPersistant (gclient_t *client)
 
 	client->pers.connected = true;
 	gi.dprintf("Persistent stats made");
+
+	//Ryan initialize stat values
+	game.vigor = 1;
+	game.endurance = 1;
+	game.mind = 1;
+	game.power = 1;
+	game.skill = 1;
+	game.communion = 1;
+	game.upgradeMult = 1;
+	game.darkEssence = 0;
 }
 
 
@@ -706,8 +716,8 @@ void SaveClientData (void)
 
 void FetchClientEntData (edict_t *ent)
 {
-	ent->health = ent->client->pers.health * (game.vigor + 1);
-	ent->max_health = ent->client->pers.max_health * (game.vigor + 1);
+	ent->health = ent->client->pers.health * game.vigor;
+	ent->max_health = ent->client->pers.max_health * game.vigor;
 	//Ryan mod stats more
 	ent->init = ent->client->pers.stats.init;
 	gi.dprintf("Init third: %i", ent->client->pers.stats.init);
