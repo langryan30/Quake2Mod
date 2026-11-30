@@ -933,6 +933,81 @@ void Cmd_UpgradeVig_f(edict_t* ent)
 	}
 }
 
+
+void Cmd_UpgradeEnd_f(edict_t* ent)
+{
+	if (!ent)return;
+	if (game.upgradeMult * 200 <= game.darkEssence) {
+		game.darkEssence -= (game.upgradeMult * 200);
+		game.endurance += 1;
+		game.upgradeMult += 1;
+		//make edits when stamina is implemented
+		gi.dprintf("Upgraded Endurance!");
+	}
+	else {
+		gi.dprintf("Not enough dark essence to upgrade");
+	}
+}
+
+void Cmd_UpgradeM_f(edict_t* ent)
+{
+	if (!ent)return;
+	if (game.upgradeMult * 200 <= game.darkEssence) {
+		game.darkEssence -= (game.upgradeMult * 200);
+		game.mind += 1;
+		game.upgradeMult += 1;
+		//make edits when mana is implemented
+		gi.dprintf("Upgraded Mind!");
+	}
+	else {
+		gi.dprintf("Not enough dark essence to upgrade");
+	}
+}
+
+void Cmd_UpgradePow_f(edict_t* ent)
+{
+	if (!ent)return;
+	if (game.upgradeMult * 200 <= game.darkEssence) {
+		game.darkEssence -= (game.upgradeMult * 200);
+		game.power += 1;
+		game.upgradeMult += 1;
+		
+		gi.dprintf("Upgraded Power!");
+	}
+	else {
+		gi.dprintf("Not enough dark essence to upgrade");
+	}
+}
+
+void Cmd_UpgradeSk_f(edict_t* ent)
+{
+	if (!ent)return;
+	if (game.upgradeMult * 200 <= game.darkEssence) {
+		game.darkEssence -= (game.upgradeMult * 200);
+		game.skill += 1;
+		game.upgradeMult += 1;
+	
+		gi.dprintf("Upgraded Skill!");
+	}
+	else {
+		gi.dprintf("Not enough dark essence to upgrade");
+	}
+}
+
+void Cmd_UpgradeCom_f(edict_t* ent)
+{
+	if (!ent)return;
+	if (game.upgradeMult * 200 <= game.darkEssence) {
+		game.darkEssence -= (game.upgradeMult * 200);
+		game.communion += 1;
+		game.upgradeMult += 1;
+		//make edits when stamina is implemented
+		gi.dprintf("Upgraded Communion!");
+	}
+	else {
+		gi.dprintf("Not enough dark essence to upgrade");
+	}
+}
 /*
 =================
 ClientCommand
@@ -1024,7 +1099,6 @@ void ClientCommand (edict_t *ent)
 		Cmd_Stats_f(ent);
 	else if (Q_stricmp(cmd, "upgradeVigor") == 0)
 		Cmd_UpgradeVig_f(ent);
-	/*
 	else if (Q_stricmp(cmd, "upgradeEndurance") == 0)
 		Cmd_UpgradeEnd_f(ent);
 	else if (Q_stricmp(cmd, "upgradeMind") == 0)
@@ -1035,7 +1109,6 @@ void ClientCommand (edict_t *ent)
 		Cmd_UpgradeSk_f(ent);
 	else if (Q_stricmp(cmd, "upgradeCommunion") == 0)
 		Cmd_UpgradeCom_f(ent);
-	*/
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
