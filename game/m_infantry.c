@@ -385,6 +385,10 @@ mmove_t infantry_move_death3 = {FRAME_death301, FRAME_death309, infantry_frames_
 
 void infantry_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, vec3_t point)
 {
+	//Ryan add dark essence on death
+	attacker->client->pers.darkEssence += 1000;
+	gi.centerprintf(attacker, "Dark essence absorbed: %i\n", 1000);
+
 	int		n;
 
 // check for gib

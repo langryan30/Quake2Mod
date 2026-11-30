@@ -1146,9 +1146,8 @@ void soldier_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int dama
 
 	//Ryan add dark essence on death
 	attacker->client->pers.darkEssence += 200;
-	gi.centerprintf(attacker, "Dark essence: %i\n", attacker->client->pers.darkEssence);
+	gi.centerprintf(attacker, "Dark essence absorbed: %i\n", 200);
 	
-	gi.dprintf("This runs");
 	int		n;
 
 // check for gib
