@@ -524,6 +524,8 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 	char		*com_token;
 	int			i;
 	float		skill_level;
+	//Ryan add spawn message? Doesnt work
+	//gi.centerprintf(ent, "Welcome to Quake Souls!");
 
 	skill_level = floor (skill->value);
 	if (skill_level < 0)

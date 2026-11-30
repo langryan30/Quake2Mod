@@ -380,9 +380,6 @@ mmove_t berserk_move_death2 = {FRAME_deathc1, FRAME_deathc8, berserk_frames_deat
 
 void berserk_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, vec3_t point)
 {
-	//Ryan add dark essence on death
-	attacker->client->pers.darkEssence += 2500;
-	gi.centerprintf(attacker, "Dark essence absorbed: %i\n", 2500);
 	int		n;
 
 	if (self->health <= self->gib_health)

@@ -622,7 +622,7 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.power = 2;
 	client->pers.skill = 2;
 	client->pers.communion = 2;
-	client->pers.darkEssence = 0;
+	client->pers.darkEssence = 10;
 
 
 	client->pers.health			= 100 * client->pers.vigor;
