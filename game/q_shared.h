@@ -993,6 +993,7 @@ typedef enum
 //Ryan use here to update HUD?
 #define STAT_HEALTH_ICON		0
 #define	STAT_HEALTH				1
+//Ryan get rid of this?
 #define	STAT_AMMO_ICON			2
 #define	STAT_AMMO				3
 #define	STAT_ARMOR_ICON			4

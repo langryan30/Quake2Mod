@@ -647,7 +647,7 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 	endif
 
 #endif
-
+//Ryan mod hud bar
 char *single_statusbar = 
 "yb	-50 "//was -24
 
@@ -658,19 +658,19 @@ char *single_statusbar =
 "pic 0 "
 
 // ammo
-"if 2 "
+//"if 2 "
 "	xv	100 "
 "	anum "
 "	xv	150 "
-"	pic 2 "
+//"	pic 2 "
 "endif "
 
 // armor
-"if 4 "
+//"if 4 "
 "	xv	200 "
 "	rnum "
 "	xv	250 "
-"	pic 4 "
+//"	pic 4 "
 "endif "
 
 // selected item

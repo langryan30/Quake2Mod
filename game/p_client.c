@@ -619,6 +619,8 @@ void InitClientPersistant (gclient_t *client)
 	memset (&client->pers, 0, sizeof(client->pers));
 
 	item = FindItem("Blaster");
+	//item = FindItem("Shotgun");
+
 	client->pers.selected_item = ITEM_INDEX(item);
 	client->pers.inventory[client->pers.selected_item] = 1;
 
@@ -665,6 +667,8 @@ void InitClientPersistant (gclient_t *client)
 	game.communion = 1;
 	game.upgradeMult = 1;
 	game.darkEssence = 0;
+	game.stamina = 100 * 0.25 * (4 * game.endurance);
+	game.mana = 100 * 0.25 * (4 * game.mind);
 }
 
 

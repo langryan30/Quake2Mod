@@ -301,6 +301,8 @@ typedef struct
 	int communion;
 	int darkEssence;
 	int upgradeMult;
+	int mana;
+	int stamina;
 
 } game_locals_t;
 
