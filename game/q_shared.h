@@ -990,6 +990,7 @@ typedef enum
 
 
 // player_state->stats[] indexes
+//Ryan use here to update HUD?
 #define STAT_HEALTH_ICON		0
 #define	STAT_HEALTH				1
 #define	STAT_AMMO_ICON			2

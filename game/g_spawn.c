@@ -649,10 +649,10 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 #endif
 
 char *single_statusbar = 
-"yb	-24 "
+"yb	-50 "//was -24
 
 // health
-"xv	0 "
+"xv	0 "//was xv 0, xv 60 moves it left
 "hnum "
 "xv	50 "
 "pic 0 "
