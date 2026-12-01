@@ -1149,7 +1149,7 @@ void soldier_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int dama
 	//attacker->client->darkEssence += 200;
 	//attacker->client->darkEssence += 200;
 	game.darkEssence += 200;
-	gi.centerprintf(attacker, "Dark essence absorbed: %i\n", 200);
+	gi.centerprintf(attacker, "Dark Essence absorbed: %i\nTotal Dark Essence: %i\nDark Essence needed for upgrade: %i", 200, game.darkEssence, 200*game.upgradeMult);
 	
 	int		n;
 
