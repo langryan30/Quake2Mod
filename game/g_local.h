@@ -303,6 +303,8 @@ typedef struct
 	int upgradeMult;
 	int mana;
 	int stamina;
+	float tempMana;
+	float tempStamina;
 
 } game_locals_t;
 

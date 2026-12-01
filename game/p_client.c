@@ -669,6 +669,8 @@ void InitClientPersistant (gclient_t *client)
 	game.darkEssence = 0;
 	game.stamina = 100 * 0.25 * (4 * game.endurance);
 	game.mana = 100 * 0.25 * (4 * game.mind);
+	game.tempMana = 0;
+	game.tempStamina = 0;
 }
 
 
@@ -1812,7 +1814,22 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 			UpdateChaseCam(other);
 	}
 
-	//Ryan update stamina and endurance;
+	//Ryan update stamina and endurance
+	if (game.stamina < 100 + (25 * game.endurance)) {
+		game.tempStamina += 0.04f;
+		if (game.tempStamina >= 1) {
+			game.stamina += 1;
+			game.tempStamina = 0;
+		}
+	}
+
+	if (game.mana < 100 + (25 * game.mind)) {
+		game.tempMana += 0.04f;
+		if (game.tempMana >= 1) {
+			game.mana += 1;
+			game.tempMana = 0;
+		}
+	}
 }
 
 
