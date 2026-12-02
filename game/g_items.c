@@ -1298,7 +1298,7 @@ always owned, never in the world
 		NULL, 0,
 		"models/weapons/v_blast/tris.md2",
 /* icon */		"w_blaster",
-/* pickup */	"Blaster",
+/* pickup */	"Blaster",//was Blaster   Broadsword
 		0,
 		0,
 		NULL,
@@ -1323,7 +1323,7 @@ always owned, never in the world
 /* icon */		"w_shotgun",
 /* pickup */	"Shotgun",
 		0,
-		1,
+		0,//was 1
 		"Shells",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_SHOTGUN,
@@ -1346,7 +1346,7 @@ always owned, never in the world
 /* icon */		"w_sshotgun",
 /* pickup */	"Super Shotgun",
 		0,
-		2,
+		0,//was 2
 		"Shells",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_SUPERSHOTGUN,
@@ -1369,7 +1369,7 @@ always owned, never in the world
 /* icon */		"w_machinegun",
 /* pickup */	"Machinegun",
 		0,
-		1,
+		0,//was 1
 		"Bullets",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_MACHINEGUN,
@@ -1392,7 +1392,7 @@ always owned, never in the world
 /* icon */		"w_chaingun",
 /* pickup */	"Chaingun",
 		0,
-		1,
+		0,//was 1
 		"Bullets",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_CHAINGUN,
@@ -1438,7 +1438,7 @@ always owned, never in the world
 /* icon */		"w_glauncher",
 /* pickup */	"Grenade Launcher",
 		0,
-		1,
+		0,//was 1
 		"Grenades",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_GRENADELAUNCHER,
@@ -1461,7 +1461,7 @@ always owned, never in the world
 /* icon */		"w_rlauncher",
 /* pickup */	"Rocket Launcher",
 		0,
-		1,
+		0,//was 1
 		"Rockets",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_ROCKETLAUNCHER,
@@ -1484,7 +1484,7 @@ always owned, never in the world
 /* icon */		"w_hyperblaster",
 /* pickup */	"HyperBlaster",
 		0,
-		1,
+		0,//was 1
 		"Cells",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_HYPERBLASTER,
@@ -1507,7 +1507,7 @@ always owned, never in the world
 /* icon */		"w_railgun",
 /* pickup */	"Railgun",
 		0,
-		1,
+		0,//was 1
 		"Slugs",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_RAILGUN,
@@ -1530,7 +1530,7 @@ always owned, never in the world
 /* icon */		"w_bfg",
 /* pickup */	"BFG10K",
 		0,
-		50,
+		0,//was 50
 		"Cells",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_BFG,

@@ -420,7 +420,8 @@ void TossClientWeapon (edict_t *self)
 	item = self->client->pers.weapon;
 	if (! self->client->pers.inventory[self->client->ammo_index] )
 		item = NULL;
-	if (item && (strcmp (item->pickup_name, "Blaster") == 0))
+	//RYan mod blaster more
+	if (item && (strcmp (item->pickup_name, "Blaster") == 0))//was Blaster  Broadsword
 		item = NULL;
 
 	if (!((int)(dmflags->value) & DF_QUAD_DROP))
@@ -617,12 +618,16 @@ void InitClientPersistant (gclient_t *client)
 	gitem_t		*item;
 
 	memset (&client->pers, 0, sizeof(client->pers));
-
+	//Ryan change start weapon to broadsword
 	item = FindItem("Blaster");
 	//item = FindItem("Shotgun");
 
 	client->pers.selected_item = ITEM_INDEX(item);
 	client->pers.inventory[client->pers.selected_item] = 1;
+	//Ryan make others spawn
+	client->pers.inventory[ITEM_INDEX(FindItem("Shotgun"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Super Shotgun"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Shells"))] = 100000;
 
 	client->pers.weapon = item;
 	//Ryan mod stats here?
@@ -1180,6 +1185,8 @@ void PutClientInServer (edict_t *ent)
 	int		i;
 	client_persistant_t	saved;
 	client_respawn_t	resp;
+
+
 
 	// find a spawn point
 	// do it before setting health back up, so farthest
