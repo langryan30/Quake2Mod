@@ -315,7 +315,7 @@ void HelpComputer (edict_t *ent)
 
 	// send the layout
 	Com_sprintf (string, sizeof(string),
-		"xv 32 yv 8 picn help "			// background
+		"xv 32 yv 8 "			// background //was " picn help "
 		"xv 202 yv 12 string2 \"%s\" "		// skill
 		"xv 0 yv 24 cstring2 \"%s\" "		// level name
 		"xv 0 yv 54 cstring2 \"%s\" "		// help 1
@@ -324,8 +324,8 @@ void HelpComputer (edict_t *ent)
 		"xv 50 yv 172 string2 \"%3i/%3i     %i/%i       %i/%i\" ", 
 		sk,
 		level.level_name,
-		game.helpmessage1,
-		game.helpmessage2,
+		"Guns are now fantasy weapons, magic and swords.",//was game.helpmessage1 This game is like Dark Souls, killing enemies gives you Dark Essence which you can use to upgrade stats
+		game.helpmessage2,//was game.helpmessage2
 		level.killed_monsters, level.total_monsters, 
 		level.found_goals, level.total_goals,
 		level.found_secrets, level.total_secrets);
@@ -333,6 +333,51 @@ void HelpComputer (edict_t *ent)
 	gi.WriteByte (svc_layout);
 	gi.WriteString (string);
 	gi.unicast (ent, true);
+}
+
+//Ryan make own help screen
+
+void HelpScreen(edict_t* ent)
+{
+	char	string[1024];//was 1024
+	char* sk;
+
+	if (skill->value == 0)
+		sk = "easy";
+	else if (skill->value == 1)
+		sk = "medium";
+	else if (skill->value == 2)
+		sk = "hard";
+	else
+		sk = "hard+";
+
+	// send the layout
+	Com_sprintf(string, sizeof(string),
+		"xv 32 yv 8 "			// background //was " picn help "
+		"xv 0 yv 12 cstring2 \"%s\" "		// skill
+		"xv 0 yv 24 cstring2 \"%s\" "		// level name
+		"xv 0 yv 36 cstring2 \"%s\" "		// help 1
+		"xv 0 yv 48 cstring2 \"%s\" "		// help 2
+		"xv 0 yv 60 cstring2 \"%s\" "
+		"xv 0 yv 72 cstring2 \"%s\" "
+		"xv 0 yv 84 cstring2 \"%s\" "
+		"xv 0 yv 96 cstring2 \"%s\" "
+		"xv 0 yv 108 cstring2 \"%s\" "
+		"xv 0 yv 120 cstring2 \"%s\" ",
+		"Six new stats: Vigor, Endurance, Mind, Power, Skill, Communion",
+		"Vigor affects health, Endurance affects stamina drained by weapons",
+		"Mind affects mana drained by magic, Communion affects proficiency with magic",
+		"Power and skill affect proficiency with large and swift weapons respectively",
+		"Dark Essence is gained when you kill an enemy",
+		"Blah",
+		"Blah",
+		"Blah",
+		"Blah",
+		"Blah");
+
+	gi.WriteByte(svc_layout);
+	gi.WriteString(string);
+	gi.unicast(ent, true);
 }
 
 
@@ -363,7 +408,7 @@ void Cmd_Help_f (edict_t *ent)
 
 	ent->client->showhelp = true;
 	ent->client->pers.helpchanged = 0;
-	HelpComputer (ent);
+	HelpScreen (ent);//was HelpComputer (ent);
 }
 
 
