@@ -726,7 +726,11 @@ void FetchClientEntData (edict_t *ent)
 	ent->max_health = ent->client->pers.max_health * game.vigor;
 	//Ryan mod stats more
 	ent->init = ent->client->pers.stats.init;
-	gi.dprintf("Init third: %i", ent->client->pers.stats.init);
+	if (!game.laterLevel) {
+		gi.centerprintf(ent, "Welcome to MOTG 2!\nPress h for help\nThis is a fantasy mod of Quake 2");
+		game.laterLevel = 1;
+	}
+	
 	ent->vigor = ent->client->pers.stats.vigor;
 	ent->endurance = ent->client->pers.stats.endurance;
 	ent->mind = ent->client->pers.stats.mind;

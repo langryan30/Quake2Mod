@@ -305,6 +305,7 @@ typedef struct
 	int stamina;
 	float tempMana;
 	float tempStamina;
+	short laterLevel;
 
 } game_locals_t;
 
