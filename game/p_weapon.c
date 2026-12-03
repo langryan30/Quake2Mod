@@ -833,7 +833,14 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 	VectorScale (forward, -2, ent->client->kick_origin);
 	ent->client->kick_angles[0] = -1;
 
-	fire_blaster (ent, start, forward, damage, 1000, effect, hyper);
+	if (game.stamina > 0  && !hyper) {
+		fire_blaster(ent, start, forward, damage, 1000, effect, hyper);//was 10
+		game.stamina -= 12;
+	}
+	if (game.mana > 5 && hyper) {
+		fire_blaster(ent, start, forward, damage, 1000, effect, hyper);
+		game.mana -= 5;
+	}
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);

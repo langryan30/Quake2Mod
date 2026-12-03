@@ -306,6 +306,7 @@ typedef struct
 	float tempMana;
 	float tempStamina;
 	short laterLevel;
+	short isDead;
 
 } game_locals_t;
 
@@ -926,8 +927,6 @@ struct gclient_s
 
 	// private to game
 	client_persistant_t	pers;
-	//Ryan add for local?
-	game_locals_t forStats;
 	client_respawn_t	resp;
 	pmove_state_t		old_pmove;	// for detecting out-of-pmove changes
 

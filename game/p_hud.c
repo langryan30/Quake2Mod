@@ -438,13 +438,19 @@ void G_SetStats (edict_t *ent)
 	{
 		//ent->client->ps.stats[STAT_AMMO_ICON] = 0;
 		//Ryan change hud?
-		ent->client->ps.stats[STAT_AMMO] = game.mana;//was 0
+		if (game.stamina <= 0) {
+			ent->client->ps.stats[STAT_AMMO] = 0;
+		}
+		ent->client->ps.stats[STAT_AMMO] = game.stamina;//was 0
 	}
 	else
 	{
 		item = &itemlist[ent->client->ammo_index];
 		//ent->client->ps.stats[STAT_AMMO_ICON] = gi.imageindex (item->icon);
-		ent->client->ps.stats[STAT_AMMO] = game.mana;//was ent->client->pers.inventory[ent->client->ammo_index]game.vigor
+		if (game.stamina <= 0) {
+			ent->client->ps.stats[STAT_AMMO] = 0;
+		}
+		ent->client->ps.stats[STAT_AMMO] = game.stamina;//was ent->client->pers.inventory[ent->client->ammo_index]game.vigor
 	}
 	
 	//
@@ -466,18 +472,27 @@ void G_SetStats (edict_t *ent)
 	if (power_armor_type && (!index || (level.framenum & 8) ) )
 	{	// flash between power armor and other armor icon
 		//ent->client->ps.stats[STAT_ARMOR_ICON] = gi.imageindex ("i_powershield");
-		ent->client->ps.stats[STAT_ARMOR] = game.stamina;//was cells
+		if (game.mana <= 0) {
+			ent->client->ps.stats[STAT_ARMOR] = 0;
+		}
+		ent->client->ps.stats[STAT_ARMOR] = game.mana;//was cells
 	}
 	else if (index)
 	{
 		item = GetItemByIndex (index);
 		//ent->client->ps.stats[STAT_ARMOR_ICON] = gi.imageindex (item->icon);
-		ent->client->ps.stats[STAT_ARMOR] = game.stamina;// was ent->client->pers.inventory[index]
+		if (game.mana <= 0) {
+			ent->client->ps.stats[STAT_ARMOR] = 0;
+		}
+		ent->client->ps.stats[STAT_ARMOR] = game.mana;// was ent->client->pers.inventory[index]
 	}
 	else
 	{
 		//ent->client->ps.stats[STAT_ARMOR_ICON] = 0;
-		ent->client->ps.stats[STAT_ARMOR] = game.stamina;//was 0
+		if (game.mana <= 0) {
+			ent->client->ps.stats[STAT_ARMOR] = 0;
+		}
+		ent->client->ps.stats[STAT_ARMOR] = game.mana;//was 0
 	}
 
 	//

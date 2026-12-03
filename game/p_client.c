@@ -627,8 +627,19 @@ void InitClientPersistant (gclient_t *client)
 	//Ryan make others spawn
 	client->pers.inventory[ITEM_INDEX(FindItem("Shotgun"))] = 1;
 	client->pers.inventory[ITEM_INDEX(FindItem("Super Shotgun"))] = 1;
-	client->pers.inventory[ITEM_INDEX(FindItem("Shells"))] = 100000;
-
+	client->pers.inventory[ITEM_INDEX(FindItem("Shells"))] = 1000000;
+	client->pers.inventory[ITEM_INDEX(FindItem("Machinegun"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Chaingun"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Bullets"))] = 100000;
+	client->pers.inventory[ITEM_INDEX(FindItem("Grenade Launcher"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Grenades"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Rocket Launcher"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Rockets"))] = 100000;
+	client->pers.inventory[ITEM_INDEX(FindItem("HyperBlaster"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("BFG10K"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Cells"))] = 1000000;
+	client->pers.inventory[ITEM_INDEX(FindItem("Railgun"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Slugs"))] = 1000000;
 	client->pers.weapon = item;
 	//Ryan mod stats here?
 

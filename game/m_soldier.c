@@ -1149,8 +1149,14 @@ void soldier_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int dama
 	//attacker->client->darkEssence += 200;
 	//attacker->client->darkEssence += 200;
 	game.darkEssence += 200;
-	gi.centerprintf(attacker, "Dark Essence absorbed: %i\nTotal Dark Essence: %i\nDark Essence needed for upgrade: %i", 200, game.darkEssence, 200*game.upgradeMult);
-	
+	gi.centerprintf(attacker, "Dark Essence absorbed: %i\nTotal Dark Essence: %i\nDark Essence needed for upgrade: %i", 200, game.darkEssence, 200 * game.upgradeMult);
+	/*
+	if (!game.isDead) {
+		game.darkEssence += 200;
+		gi.centerprintf(attacker, "Dark Essence absorbed: %i\nTotal Dark Essence: %i\nDark Essence needed for upgrade: %i", 200, game.darkEssence, 200 * game.upgradeMult);
+		game.isDead = 1;
+	}
+	*/
 	int		n;
 
 // check for gib
@@ -1162,11 +1168,14 @@ void soldier_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int dama
 		ThrowGib (self, "models/objects/gibs/chest/tris.md2", damage, GIB_ORGANIC);
 		ThrowHead (self, "models/objects/gibs/head2/tris.md2", damage, GIB_ORGANIC);
 		self->deadflag = DEAD_DEAD;
+		//game.isDead = NULL;
 		return;
 	}
 
-	if (self->deadflag == DEAD_DEAD)
+	if (self->deadflag == DEAD_DEAD) {
+		//game.isDead = NULL;
 		return;
+	}
 
 
 // regular death
@@ -1185,6 +1194,7 @@ void soldier_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int dama
 	{
 		// head shot
 		self->monsterinfo.currentmove = &soldier_move_death3;
+		//game.isDead = NULL;
 		return;
 	}
 
@@ -1200,6 +1210,7 @@ void soldier_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int dama
 	else
 		self->monsterinfo.currentmove = &soldier_move_death6;
 	
+	//game.isDead = NULL;
 }
 
 
@@ -1263,7 +1274,7 @@ void SP_monster_soldier_light (edict_t *self)
 
 	self->s.skinnum = 0;
 	self->health = 20;
-	self->gib_health = -30;
+	self->gib_health = -30;//was -30
 }
 
 /*QUAKED monster_soldier (1 .5 0) (-16 -16 -24) (16 16 32) Ambush Trigger_Spawn Sight
