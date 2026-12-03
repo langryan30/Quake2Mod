@@ -832,7 +832,7 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 
 	VectorScale (forward, -2, ent->client->kick_origin);
 	ent->client->kick_angles[0] = -1;
-
+	//Ryan mod blaster and hyperblaster
 	if (game.stamina > 0  && !hyper) {
 		fire_blaster(ent, start, forward, damage, 1000, effect, hyper);//was 10
 		game.stamina -= 12;
@@ -947,7 +947,7 @@ void Weapon_HyperBlaster_Fire (edict_t *ent)
 
 void Weapon_HyperBlaster (edict_t *ent)
 {
-	static int	pause_frames[]	= {0};
+	static int	pause_frames[]	= {0};//was just 0
 	static int	fire_frames[]	= {6, 7, 8, 9, 10, 11, 0};
 
 	Weapon_Generic (ent, 5, 20, 49, 53, pause_frames, fire_frames, Weapon_HyperBlaster_Fire);
