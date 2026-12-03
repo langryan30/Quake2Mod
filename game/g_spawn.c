@@ -649,8 +649,8 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 #endif
 //Ryan mod hud bar
 char *single_statusbar = 
-"yb	-50 "//was -24
-
+"yb	-900 "//was -24, -50 at good point on bottom adding xb -200 here moves health way left and slightly down? if no space
+//added
 // health
 "xv	0 "//was xv 0, xv 60 moves it left
 "hnum "
