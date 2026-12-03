@@ -672,8 +672,8 @@ void InitClientPersistant (gclient_t *client)
 	game.communion = 1;
 	game.upgradeMult = 1;
 	game.darkEssence = 0;
-	game.stamina = 100 * 0.25 * (4 * game.endurance);
-	game.mana = 100 * 0.25 * (4 * game.mind);
+	game.stamina = 100; //100 * 0.25 * (4 * game.endurance);
+	game.mana = 40; //40 * 0.15 * (4 * game.mind);
 	game.tempMana = 0;
 	game.tempStamina = 0;
 }
@@ -1834,8 +1834,8 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		}
 	}
 
-	if (game.mana < 100 + (25 * game.mind)) {
-		game.tempMana += 0.04f;
+	if (game.mana < 40 + (15 * game.mind)) {
+		game.tempMana += 0.03f;
 		if (game.tempMana >= 1) {
 			game.mana += 1;
 			game.tempMana = 0;
