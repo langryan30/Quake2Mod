@@ -861,7 +861,7 @@ void SP_worldspawn (edict_t *ent)
 	snd_fry = gi.soundindex ("player/fry.wav");	// standing in lava / slime
 	//Ryan mod blaster name
 	PrecacheItem (FindItem ("Blaster"));//was Blaster
-	
+	/*
 	PrecacheItem(FindItem("Shotgun"));
 	PrecacheItem(FindItem("Super Shotgun"));
 	PrecacheItem(FindItem("Machinegun"));
@@ -871,7 +871,7 @@ void SP_worldspawn (edict_t *ent)
 	PrecacheItem(FindItem("HyperBlaster"));
 	PrecacheItem(FindItem("Railgun"));
 	PrecacheItem(FindItem("BFG10K"));
-	
+	*/
 
 	gi.soundindex ("player/lava1.wav");
 	gi.soundindex ("player/lava2.wav");

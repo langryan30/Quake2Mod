@@ -632,7 +632,7 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.inventory[ITEM_INDEX(FindItem("Chaingun"))] = 1;
 	client->pers.inventory[ITEM_INDEX(FindItem("Bullets"))] = 100000;
 	client->pers.inventory[ITEM_INDEX(FindItem("Grenade Launcher"))] = 1;
-	client->pers.inventory[ITEM_INDEX(FindItem("Grenades"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Grenades"))] = 10000;
 	client->pers.inventory[ITEM_INDEX(FindItem("Rocket Launcher"))] = 1;
 	client->pers.inventory[ITEM_INDEX(FindItem("Rockets"))] = 100000;
 	client->pers.inventory[ITEM_INDEX(FindItem("HyperBlaster"))] = 1;

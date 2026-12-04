@@ -834,11 +834,11 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 	ent->client->kick_angles[0] = -1;
 	//Ryan mod blaster and hyperblaster
 	if (game.stamina > 0  && !hyper) {
-		fire_blaster(ent, start, forward, damage, 1000, effect, hyper);//was 10
+		fire_blaster(ent, start, forward, damage, 1000, effect, hyper);
 		game.stamina -= 12;
 	}
 	if (game.mana > 5 && hyper) {
-		fire_blaster(ent, start, forward, damage, 1000, effect, hyper);
+		fire_bounceFire(ent, start, forward, damage, 1000, effect, hyper);
 		game.mana -= 5;
 	}
 
@@ -875,14 +875,22 @@ void Weapon_Blaster (edict_t *ent)
 	Weapon_Generic (ent, 4, 8, 52, 55, pause_frames, fire_frames, Weapon_Blaster_Fire);
 }
 
-
+//Ryan mod hyperblaster to be bouncyfire single shot
 void Weapon_HyperBlaster_Fire (edict_t *ent)
 {
+	
 	float	rotation;
 	vec3_t	offset;
 	int		effect;
 	int		damage;
 
+	if (deathmatch->value)
+		damage = 15;
+	else
+		damage = 100;//was 10
+	Blaster_Fire(ent, vec3_origin, damage, true, EF_BLASTER);
+	ent->client->ps.gunframe++;
+	/*
 	ent->client->weapon_sound = gi.soundindex("weapons/hyprbl1a.wav");
 
 	if (!(ent->client->buttons & BUTTON_ATTACK))
@@ -942,15 +950,22 @@ void Weapon_HyperBlaster_Fire (edict_t *ent)
 		gi.sound(ent, CHAN_AUTO, gi.soundindex("weapons/hyprbd1a.wav"), 1, ATTN_NORM, 0);
 		ent->client->weapon_sound = 0;
 	}
+	*/
 
 }
 
 void Weapon_HyperBlaster (edict_t *ent)
 {
+	/*
 	static int	pause_frames[]	= {0};//was just 0
 	static int	fire_frames[]	= {6, 7, 8, 9, 10, 11, 0};
 
 	Weapon_Generic (ent, 5, 20, 49, 53, pause_frames, fire_frames, Weapon_HyperBlaster_Fire);
+	*/
+	static int	pause_frames[] = { 19, 32, 0 };
+	static int	fire_frames[] = { 5, 0 };
+
+	Weapon_Generic(ent, 4, 8, 52, 55, pause_frames, fire_frames, Weapon_HyperBlaster_Fire);
 }
 
 /*
@@ -1023,6 +1038,7 @@ void Machinegun_Fire (edict_t *ent)
 	VectorSet(offset, 0, 8, ent->viewheight-8);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
 	fire_bullet (ent, start, forward, damage, kick, DEFAULT_BULLET_HSPREAD, DEFAULT_BULLET_VSPREAD, MOD_MACHINEGUN);
+
 
 	gi.WriteByte (svc_muzzleflash);
 	gi.WriteShort (ent-g_edicts);
