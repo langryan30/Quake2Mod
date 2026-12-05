@@ -819,13 +819,13 @@ BLASTER / HYPERBLASTER
 
 void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, int effect)
 {
-	vec3_t	forward, right;
+	vec3_t	forward, right, up;
 	vec3_t	start;
 	vec3_t	offset;
 
 	if (is_quad)
 		damage *= 4;
-	AngleVectors (ent->client->v_angle, forward, right, NULL);
+	AngleVectors (ent->client->v_angle, forward, right, up);//ryan was null, changed to up
 	VectorSet(offset, 24, 8, ent->viewheight-8);
 	VectorAdd (offset, g_offset, offset);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
@@ -838,9 +838,71 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 		game.stamina -= 12;
 	}
 	if (game.mana > 5 && hyper) {
+		forward[2] += up[2] * 0.35;
 		fire_bounceFire(ent, start, forward, damage, 1000, effect, hyper);
+		forward[0] -= right[0] * 0.1;
+		forward[1] -= right[1] * 0.1;
+		forward[2] -= right[2] * 0.1;
+		fire_bounceFire(ent, start, forward, damage, 1000, effect, hyper);
+		forward[0] += right[0] * 0.2;
+		forward[1] += right[1] * 0.2;
+		forward[2] += right[2] * 0.2;
+		fire_bounceFire(ent, start, forward, damage, 1000, effect, hyper);
+		forward[2] -= up[2] * 0.2;
+		fire_bounceFire(ent, start, forward, damage, 1000, effect, hyper);
+		forward[0] -= right[0] * 0.2;
+		forward[1] -= right[1] * 0.2;
+		forward[2] -= right[2] * 0.2;
+		fire_bounceFire(ent, start, forward, damage, 1000, effect, hyper);
+		forward[0] += right[0] * 0.1;
+		forward[1] += right[1] * 0.1;
+		forward[2] += right[2] * 0.1;
+		fire_bounceFire(ent, start, forward, damage, 1000, effect, hyper);
+		forward[2] -= up[2] * 0.15;
 		game.mana -= 5;
 	}
+	/*
+	//fire_blaster (ent, start, forward, damage, 10, effect, hyper);//Ryan test mod, changed speed of blaster from 1000 to 10
+	//Ryan modding blaster to shoot railgun ammo and bfg ammo
+	fire_rail(ent, start, forward, damage, 250);
+	
+	//start[0] += up[0] * 20;
+	//start[1] += up[1] * 20;
+	start[2] += up[2] * 30;
+	forward[2] -= up[2] * 0.1;
+	fire_bfg(ent, start, forward, damage, 400, 1000);
+
+	//start[0] -= up[0] * 40;
+	//start[1] -= up[1] * 40;
+	start[2] -= up[2] * 60;
+	forward[2] += up[2] * 0.2;
+	fire_bfg(ent, start, forward, damage, 400, 1000);
+
+	start[2] += up[2] * 30;
+	forward[2] -= up[2] * 0.1;
+
+	start[0] += right[0] * 30;
+	start[1] += right[1] * 30;
+	start[2] += right[2] * 30;
+	forward[0] -= right[0] * 0.1;
+	forward[1] -= right[1] * 0.1;
+	forward[2] -= right[2] * 0.1;
+	fire_bfg(ent, start, forward, damage, 400, 1000);
+
+	start[0] -= right[0] * 60;
+	start[1] -= right[1] * 60;
+	start[2] -= right[2] * 60;
+	forward[0] += right[0] * 0.2;
+	forward[1] += right[1] * 0.2;
+	forward[2] += right[2] * 0.2;
+	fire_bfg(ent, start, forward, damage, 400, 1000);
+	start[0] -= right[0] * 30;
+	start[1] -= right[1] * 30;
+	start[2] -= right[2] * 30;
+	forward[1] -= right[0] * 0.1;
+	forward[1] -= right[1] * 0.1;
+	forward[1] -= right[2] * 0.1;
+	*/
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);
@@ -859,10 +921,23 @@ void Weapon_Blaster_Fire (edict_t *ent)
 {
 	int		damage;
 
-	if (deathmatch->value)
+	if (deathmatch->value) {
 		damage = 15;
-	else
-		damage = 100;//was 10
+	}
+	else {
+		if (game.skill <= 5 && game.power <= 5) {
+			damage = 5 + (5 * game.skill) + (5 * game.power);
+		}
+		else if (game.skill > 5 && game.power > 5){
+			damage = 55 + (2 * game.skill) + (2 * game.power);
+		}
+		else if (game.skill > 5){
+			damage = 30 + (2 * game.skill) + (5 * game.power);
+		}
+		else {
+			damage = 30 + (5 * game.skill) + (2 * game.power);
+		}
+	}
 	Blaster_Fire (ent, vec3_origin, damage, false, EF_BLASTER);
 	ent->client->ps.gunframe++;
 }
@@ -884,10 +959,18 @@ void Weapon_HyperBlaster_Fire (edict_t *ent)
 	int		effect;
 	int		damage;
 
-	if (deathmatch->value)
+	if (deathmatch->value) {
 		damage = 15;
-	else
-		damage = 100;//was 10
+	}
+	else {
+		if (game.communion <= 8) {
+			damage = 2 + (3 * game.communion);
+		}
+		else {
+			damage = 26 + game.communion;
+		}
+	}
+	
 	Blaster_Fire(ent, vec3_origin, damage, true, EF_BLASTER);
 	ent->client->ps.gunframe++;
 	/*

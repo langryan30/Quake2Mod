@@ -1008,6 +1008,11 @@ void Cmd_UpgradeCom_f(edict_t* ent)
 		gi.dprintf("Not enough dark essence to upgrade");
 	}
 }
+
+void Cmd_GE_f(edict_t* ent) {
+	if (!ent)return;
+	game.darkEssence += 5000;
+}
 /*
 =================
 ClientCommand
@@ -1109,6 +1114,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_UpgradeSk_f(ent);
 	else if (Q_stricmp(cmd, "upgradeCommunion") == 0)
 		Cmd_UpgradeCom_f(ent);
+	else if (Q_stricmp(cmd, "ge") == 0)
+		Cmd_GE_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
