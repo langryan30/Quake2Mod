@@ -833,11 +833,11 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 	VectorScale (forward, -2, ent->client->kick_origin);
 	ent->client->kick_angles[0] = -1;
 	//Ryan mod blaster and hyperblaster
-	if (game.stamina > 0  && !hyper) {
+	if (game.stamina > 0  && !hyper) {//Broadsword
 		fire_blaster(ent, start, forward, damage, 1000, effect, hyper);
 		game.stamina -= 12;
 	}
-	if (game.mana > 5 && hyper) {
+	if (game.mana >= 5 && hyper) {//Fireballs
 		forward[2] += up[2] * 0.35;
 		fire_bounceFire(ent, start, forward, damage, 1000, effect, hyper);
 		forward[0] -= right[0] * 0.1;
@@ -1059,7 +1059,7 @@ MACHINEGUN / CHAINGUN
 ======================================================================
 */
 
-void Machinegun_Fire (edict_t *ent)
+void Machinegun_Fire (edict_t *ent)//Reckless Lightning Storm
 {
 	int	i;
 	vec3_t		start;
@@ -1101,8 +1101,9 @@ void Machinegun_Fire (edict_t *ent)
 
 	for (i=1 ; i<3 ; i++)
 	{
-		ent->client->kick_origin[i] = crandom() * 0.35;
-		ent->client->kick_angles[i] = crandom() * 0.7;
+		//Ryan edit craziness of lightning attack
+		ent->client->kick_origin[i] = crandom() * 10;//was 0.35
+		ent->client->kick_angles[i] = crandom() * 20;//was 0.7
 	}
 	ent->client->kick_origin[0] = crandom() * 0.35;
 	ent->client->kick_angles[0] = ent->client->machinegun_shots * -1.5;
@@ -1120,7 +1121,12 @@ void Machinegun_Fire (edict_t *ent)
 	AngleVectors (angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight-8);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
-	fire_bullet (ent, start, forward, damage, kick, DEFAULT_BULLET_HSPREAD, DEFAULT_BULLET_VSPREAD, MOD_MACHINEGUN);
+	//fire_bullet (ent, start, forward, damage, kick, DEFAULT_BULLET_HSPREAD, DEFAULT_BULLET_VSPREAD, MOD_MACHINEGUN);
+	//Ryan fire unstable lightning storm
+	if (game.mana >= 2) {
+		fire_rail(ent, start, forward, 5 + (3 * game.communion), kick);
+		game.mana -= 2;
+	}
 
 
 	gi.WriteByte (svc_muzzleflash);
