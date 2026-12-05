@@ -752,6 +752,7 @@ void fire_rail (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int kick
 void fire_bfg (edict_t *self, vec3_t , vec3_t dir, int damage, int speed, float damage_radius);
 //ryan add
 void fire_bounceFire(edict_t* self, vec3_t start, vec3_t aimdir, int damage, int speed, int effect, qboolean hyper);
+void swing_greatsword(edict_t* self, vec3_t, vec3_t dir, int damage, int speed, float damage_radius);
 
 //
 // g_ptrail.c
