@@ -942,6 +942,7 @@ void Cmd_UpgradeEnd_f(edict_t* ent)
 		game.endurance += 1;
 		game.upgradeMult += 1;
 		//make edits when stamina is implemented
+		game.stamina = 100 + (25 * game.endurance);
 		gi.dprintf("Upgraded Endurance!");
 	}
 	else {
@@ -958,6 +959,7 @@ void Cmd_UpgradeM_f(edict_t* ent)
 		game.upgradeMult += 1;
 		//make edits when mana is implemented
 		gi.dprintf("Upgraded Mind!");
+		game.mana = 40 + (15 * game.mind);
 	}
 	else {
 		gi.dprintf("Not enough dark essence to upgrade");

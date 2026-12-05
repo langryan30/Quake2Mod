@@ -1556,7 +1556,12 @@ void weapon_bfg_fire (edict_t *ent)
 	VectorSet(offset, 8, 8, ent->viewheight-8);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
 	//fire_bfg (ent, start, forward, damage, 400, damage_radius);
-	swing_greatsword(ent, start, forward, damage, 400, damage_radius);
+	//swing_greatsword(ent, start, forward, damage, 400, damage_radius);
+	if (game.mana >= 100) {
+		fire_rocket(ent, start, forward, 100 + (20 * game.communion), 1500, 40, 10000);//speed was 650, now way higher
+		game.mana -= 100;
+	}
+
 
 	ent->client->ps.gunframe++;
 
