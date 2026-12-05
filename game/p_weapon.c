@@ -1048,7 +1048,7 @@ void Weapon_HyperBlaster (edict_t *ent)
 	static int	pause_frames[] = { 19, 32, 0 };
 	static int	fire_frames[] = { 5, 0 };
 
-	Weapon_Generic(ent, 4, 8, 52, 55, pause_frames, fire_frames, Weapon_HyperBlaster_Fire);
+	Weapon_Generic(ent, 4, 8, 52, 53, pause_frames, fire_frames, Weapon_HyperBlaster_Fire);//53 was 55
 }
 
 /*
