@@ -1160,7 +1160,7 @@ void Weapon_Machinegun (edict_t *ent)
 	Weapon_Generic (ent, 3, 5, 45, 49, pause_frames, fire_frames, Machinegun_Fire);
 }
 
-void Chaingun_Fire (edict_t *ent)
+void Chaingun_Fire (edict_t *ent)//Stable Lightning Storm
 {
 	int			i;
 	int			shots;
@@ -1170,11 +1170,19 @@ void Chaingun_Fire (edict_t *ent)
 	vec3_t		offset;
 	int			damage;
 	int			kick = 2;
-
+	/*
 	if (deathmatch->value)
 		damage = 6;
 	else
 		damage = 8;
+	*/
+
+	if (game.communion <= 8) {
+		damage = 1 + game.communion;
+	}
+	else {
+		damage = 9 + (0.5 * game.communion);
+	}
 
 	if (ent->client->ps.gunframe == 5)
 		gi.sound(ent, CHAN_AUTO, gi.soundindex("weapons/chngnu1a.wav"), 1, ATTN_IDLE, 0);
@@ -1264,7 +1272,25 @@ void Chaingun_Fire (edict_t *ent)
 		VectorSet(offset, 0, r, u + ent->viewheight-8);
 		P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
 
-		fire_bullet (ent, start, forward, damage, kick, DEFAULT_BULLET_HSPREAD, DEFAULT_BULLET_VSPREAD, MOD_CHAINGUN);
+		//Ryan mod stable ls fire
+
+		//fire_bullet (ent, start, forward, damage, kick, DEFAULT_BULLET_HSPREAD, DEFAULT_BULLET_VSPREAD, MOD_CHAINGUN);
+		//fire_rail(ent, start, forward, damage, kick);
+		if (game.mana >= 2) {
+			forward[2] += up[2] * crandom() * 0.1;
+			fire_rail(ent, start, forward, damage, kick);
+			/*
+			forward[0] += right[0] * 2;
+			forward[1] += right[1] * 2;
+			forward[2] += right[2] * 2;
+			fire_rail(ent, start, forward, damage, kick);
+			*/
+			forward[2] -= up[2] * crandom() * 0.2;
+			fire_rail(ent, start, forward, damage, kick);
+			//forward[2] += up[2] * crandom() * 0.2;
+			game.mana -= 2;
+		}
+
 	}
 
 	// send muzzle flash
@@ -1283,7 +1309,7 @@ void Chaingun_Fire (edict_t *ent)
 void Weapon_Chaingun (edict_t *ent)
 {
 	static int	pause_frames[]	= {38, 43, 51, 61, 0};
-	static int	fire_frames[]	= {5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 0};
+	static int	fire_frames[]	= {5, 9, 13, 17, 21, 0};//was 5-21
 
 	Weapon_Generic (ent, 4, 31, 61, 64, pause_frames, fire_frames, Chaingun_Fire);
 }
