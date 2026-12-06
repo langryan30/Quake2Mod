@@ -1456,7 +1456,7 @@ void weapon_railgun_fire (edict_t *ent)
 	}
 	else
 	{
-		damage = 150;
+		damage = 10 + (7 * game.communion);
 		kick = 250;
 	}
 
@@ -1473,8 +1473,13 @@ void weapon_railgun_fire (edict_t *ent)
 
 	VectorSet(offset, 0, 7,  ent->viewheight-8);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
-	//fire_rail (ent, start, forward, damage, kick);
-	swing_greatsword(ent, start, forward, damage, 400, 0);
+	if (game.stamina >= 0 && game.mana >= 12) {
+		fire_rail(ent, start, forward, damage, kick);
+		swing_greatsword(ent, start, forward, damage, 400, 0);//this damage is defined in g_weapon.c
+		game.mana -= 12;
+		game.stamina -= 14;
+	}
+
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);
@@ -1507,7 +1512,7 @@ BFG10K
 ======================================================================
 */
 
-void weapon_bfg_fire (edict_t *ent)
+void weapon_bfg_fire (edict_t *ent)//now is legendary fire superblast
 {
 	vec3_t	offset, start;
 	vec3_t	forward, right;
