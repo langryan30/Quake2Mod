@@ -313,24 +313,24 @@ mframe_t soldier_frames_run [] =
 };
 mmove_t soldier_move_run = {FRAME_run03, FRAME_run08, soldier_frames_run, NULL};
 
-void soldier_run (edict_t *self)
+void soldier_run(edict_t* self)
 {
-	if (self->monsterinfo.aiflags & AI_STAND_GROUND)
-	{
-		self->monsterinfo.currentmove = &soldier_move_stand1;
-		return;
-	}
+		if (self->monsterinfo.aiflags & AI_STAND_GROUND)
+		{
+			self->monsterinfo.currentmove = &soldier_move_stand1;
+			return;
+		}
 
-	if (self->monsterinfo.currentmove == &soldier_move_walk1 ||
-		self->monsterinfo.currentmove == &soldier_move_walk2 ||
-		self->monsterinfo.currentmove == &soldier_move_start_run)
-	{
-		self->monsterinfo.currentmove = &soldier_move_run;
-	}
-	else
-	{
-		self->monsterinfo.currentmove = &soldier_move_start_run;
-	}
+		if (self->monsterinfo.currentmove == &soldier_move_walk1 ||
+			self->monsterinfo.currentmove == &soldier_move_walk2 ||
+			self->monsterinfo.currentmove == &soldier_move_start_run)
+		{
+			self->monsterinfo.currentmove = &soldier_move_run;
+		}
+		else
+		{
+			self->monsterinfo.currentmove = &soldier_move_start_run;
+		}
 }
 
 
@@ -455,12 +455,18 @@ void soldier_pain (edict_t *self, edict_t *other, float kick, int damage)
 // ATTACK
 //
 
+
+
 static int blaster_flash [] = {MZ2_SOLDIER_BLASTER_1, MZ2_SOLDIER_BLASTER_2, MZ2_SOLDIER_BLASTER_3, MZ2_SOLDIER_BLASTER_4, MZ2_SOLDIER_BLASTER_5, MZ2_SOLDIER_BLASTER_6, MZ2_SOLDIER_BLASTER_7, MZ2_SOLDIER_BLASTER_8};
 static int shotgun_flash [] = {MZ2_SOLDIER_SHOTGUN_1, MZ2_SOLDIER_SHOTGUN_2, MZ2_SOLDIER_SHOTGUN_3, MZ2_SOLDIER_SHOTGUN_4, MZ2_SOLDIER_SHOTGUN_5, MZ2_SOLDIER_SHOTGUN_6, MZ2_SOLDIER_SHOTGUN_7, MZ2_SOLDIER_SHOTGUN_8};
 static int machinegun_flash [] = {MZ2_SOLDIER_MACHINEGUN_1, MZ2_SOLDIER_MACHINEGUN_2, MZ2_SOLDIER_MACHINEGUN_3, MZ2_SOLDIER_MACHINEGUN_4, MZ2_SOLDIER_MACHINEGUN_5, MZ2_SOLDIER_MACHINEGUN_6, MZ2_SOLDIER_MACHINEGUN_7, MZ2_SOLDIER_MACHINEGUN_8};
 
-void soldier_fire (edict_t *self, int flash_number)
+void soldier_fire(edict_t* self, int flash_number)
 {
+	//Ryan for soldier freeze
+	if (!game.paralyze) {
+
+	
 	vec3_t	start;
 	vec3_t	forward, right, up;
 	vec3_t	aim;
@@ -476,50 +482,51 @@ void soldier_fire (edict_t *self, int flash_number)
 	else
 		flash_index = machinegun_flash[flash_number];
 
-	AngleVectors (self->s.angles, forward, right, NULL);
-	G_ProjectSource (self->s.origin, monster_flash_offset[flash_index], forward, right, start);
+	AngleVectors(self->s.angles, forward, right, NULL);
+	G_ProjectSource(self->s.origin, monster_flash_offset[flash_index], forward, right, start);
 
 	if (flash_number == 5 || flash_number == 6)
 	{
-		VectorCopy (forward, aim);
+		VectorCopy(forward, aim);
 	}
 	else
 	{
-		VectorCopy (self->enemy->s.origin, end);
+		VectorCopy(self->enemy->s.origin, end);
 		end[2] += self->enemy->viewheight;
-		VectorSubtract (end, start, aim);
-		vectoangles (aim, dir);
-		AngleVectors (dir, forward, right, up);
+		VectorSubtract(end, start, aim);
+		vectoangles(aim, dir);
+		AngleVectors(dir, forward, right, up);
 
-		r = crandom()*1000;
-		u = crandom()*500;
-		VectorMA (start, 8192, forward, end);
-		VectorMA (end, r, right, end);
-		VectorMA (end, u, up, end);
+		r = crandom() * 1000;
+		u = crandom() * 500;
+		VectorMA(start, 8192, forward, end);
+		VectorMA(end, r, right, end);
+		VectorMA(end, u, up, end);
 
-		VectorSubtract (end, start, aim);
-		VectorNormalize (aim);
+		VectorSubtract(end, start, aim);
+		VectorNormalize(aim);
 	}
 
 	if (self->s.skinnum <= 1)
 	{
-		monster_fire_blaster (self, start, aim, 5, 600, flash_index, EF_BLASTER);
+		monster_fire_blaster(self, start, aim, 5, 600, flash_index, EF_BLASTER);
 	}
 	else if (self->s.skinnum <= 3)
 	{
-		monster_fire_shotgun (self, start, aim, 2, 1, DEFAULT_SHOTGUN_HSPREAD, DEFAULT_SHOTGUN_VSPREAD, DEFAULT_SHOTGUN_COUNT, flash_index);
+		monster_fire_shotgun(self, start, aim, 2, 1, DEFAULT_SHOTGUN_HSPREAD, DEFAULT_SHOTGUN_VSPREAD, DEFAULT_SHOTGUN_COUNT, flash_index);
 	}
 	else
 	{
 		if (!(self->monsterinfo.aiflags & AI_HOLD_FRAME))
 			self->monsterinfo.pausetime = level.time + (3 + rand() % 8) * FRAMETIME;
 
-		monster_fire_bullet (self, start, aim, 2, 4, DEFAULT_BULLET_HSPREAD, DEFAULT_BULLET_VSPREAD, flash_index);
+		monster_fire_bullet(self, start, aim, 2, 4, DEFAULT_BULLET_HSPREAD, DEFAULT_BULLET_VSPREAD, flash_index);
 
 		if (level.time >= self->monsterinfo.pausetime)
 			self->monsterinfo.aiflags &= ~AI_HOLD_FRAME;
 		else
 			self->monsterinfo.aiflags |= AI_HOLD_FRAME;
+	}
 	}
 }
 

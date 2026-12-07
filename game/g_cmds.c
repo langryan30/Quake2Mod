@@ -20,6 +20,18 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "g_local.h"
 #include "m_player.h"
 
+//Ryan add for paralyze/disable
+static void P_ProjectSource(gclient_t* client, vec3_t point, vec3_t distance, vec3_t forward, vec3_t right, vec3_t result)//was static
+{
+	vec3_t	_distance;
+
+	VectorCopy(distance, _distance);
+	if (client->pers.hand == LEFT_HANDED)
+		_distance[1] *= -1;
+	else if (client->pers.hand == CENTER_HANDED)
+		_distance[1] = 0;
+	G_ProjectSource(point, _distance, forward, right, result);
+}
 
 char *ClientTeam (edict_t *ent)
 {
@@ -1015,6 +1027,24 @@ void Cmd_GE_f(edict_t* ent) {
 	if (!ent)return;
 	game.darkEssence += 5000;
 }
+//Ryan add paralyze
+void Cmd_Paralyze_f(edict_t* ent) {
+	if (!ent)return;
+	vec3_t	offset, start;
+	vec3_t	forward, right, up;//added up
+
+	AngleVectors(ent->client->v_angle, forward, right, up);//now up instead of null
+
+	VectorScale(forward, -2, ent->client->kick_origin);
+	ent->client->kick_angles[0] = -1;
+
+	VectorSet(offset, 8, 8, ent->viewheight - 8);
+	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
+	paralyze(ent, start, forward, 0, 400, 0);
+	game.mana -= 20;
+}
+
+
 /*
 =================
 ClientCommand
@@ -1118,6 +1148,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_UpgradeCom_f(ent);
 	else if (Q_stricmp(cmd, "ge") == 0)
 		Cmd_GE_f(ent);
+	else if (Q_stricmp(cmd, "paralyze") == 0)
+		Cmd_Paralyze_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

@@ -1852,6 +1852,15 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 			game.tempMana = 0;
 		}
 	}
+
+	//paralyze
+	if (game.paralyze) {
+		game.tempParalyze += 0.005f;
+		if (game.tempParalyze >= 1) {
+			game.paralyze = 0;
+			game.tempParalyze = 0;
+		}
+	}
 }
 
 
