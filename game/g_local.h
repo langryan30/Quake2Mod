@@ -754,6 +754,7 @@ void fire_bfg (edict_t *self, vec3_t , vec3_t dir, int damage, int speed, float 
 void fire_bounceFire(edict_t* self, vec3_t start, vec3_t aimdir, int damage, int speed, int effect, qboolean hyper);
 void swing_greatsword(edict_t* self, vec3_t, vec3_t dir, int damage, int speed, float damage_radius);
 void swing_biggreatsword(edict_t* self, vec3_t, vec3_t dir, int damage, int speed, float damage_radius);
+void throw_rocks(edict_t* self, vec3_t, vec3_t dir, int damage, int speed, float damage_radius);
 
 //
 // g_ptrail.c

@@ -710,10 +710,10 @@ GRENADE LAUNCHER
 ======================================================================
 */
 
-void weapon_grenadelauncher_fire (edict_t *ent)
+void weapon_grenadelauncher_fire (edict_t *ent)//Gravity Rock Sling
 {
 	vec3_t	offset;
-	vec3_t	forward, right;
+	vec3_t	forward, right, up;//added up
 	vec3_t	start;
 	int		damage = 120;
 	float	radius;
@@ -723,13 +723,30 @@ void weapon_grenadelauncher_fire (edict_t *ent)
 		damage *= 4;
 
 	VectorSet(offset, 8, 8, ent->viewheight-8);
-	AngleVectors (ent->client->v_angle, forward, right, NULL);
+	AngleVectors (ent->client->v_angle, forward, right, up);//up
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
 
 	VectorScale (forward, -2, ent->client->kick_origin);
 	ent->client->kick_angles[0] = -1;
 
-	fire_grenade (ent, start, forward, damage, 600, 2.5, radius);
+	//fire_grenade (ent, start, forward, damage, 600, 2.5, radius);
+	//start[0] += up[0]*3;
+	//start[1] += up[1]*3;
+	if (game.mana >= 8) {
+		start[2] += up[2] * 40;
+		throw_rocks(ent, start, forward, damage, 600, 0);
+		start[0] += right[0] * 50;
+		start[1] += right[1] * 50;
+		start[2] += right[2] * 50;
+		forward[0] -= right[0] * 0.2;
+		throw_rocks(ent, start, forward, damage, 600, 0);
+		start[0] -= right[0] * 100;
+		start[1] -= right[1] * 100;
+		start[2] -= right[2] * 100;
+		forward[0] += right[0] * 0.4;
+		throw_rocks(ent, start, forward, damage, 600, 0);
+		game.mana -= 8;
+	}
 
 	gi.WriteByte (svc_muzzleflash);
 	gi.WriteShort (ent-g_edicts);
