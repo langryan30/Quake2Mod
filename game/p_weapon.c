@@ -777,13 +777,14 @@ ROCKET
 ======================================================================
 */
 
-void Weapon_RocketLauncher_Fire (edict_t *ent)
+void Weapon_RocketLauncher_Fire (edict_t *ent)//STAFF OF THE BEARER
 {
 	vec3_t	offset, start;
-	vec3_t	forward, right;
+	vec3_t	forward, right, up;//added up
 	int		damage;
 	float	damage_radius;
 	int		radius_damage;
+	int tempHealth;//Ryan added
 
 	damage = 100 + (int)(random() * 20.0);
 	radius_damage = 120;
@@ -794,7 +795,7 @@ void Weapon_RocketLauncher_Fire (edict_t *ent)
 		radius_damage *= 4;
 	}
 
-	AngleVectors (ent->client->v_angle, forward, right, NULL);
+	AngleVectors (ent->client->v_angle, forward, right, up);//now up instead of null
 
 	VectorScale (forward, -2, ent->client->kick_origin);
 	ent->client->kick_angles[0] = -1;
@@ -802,6 +803,52 @@ void Weapon_RocketLauncher_Fire (edict_t *ent)
 	VectorSet(offset, 8, 8, ent->viewheight-8);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
 	fire_rocket (ent, start, forward, damage, 650, damage_radius, radius_damage);
+		//start[0] += up[0] * 20;
+	//start[1] += up[1] * 20;
+	fire_rail(ent, start, forward, damage, 250);
+	start[2] += up[2] * 30;
+	forward[2] -= up[2] * 0.1;
+	fire_bfg(ent, start, forward, damage, 400, 1000);
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	//start[0] -= up[0] * 40;
+	//start[1] -= up[1] * 40;
+	start[2] -= up[2] * 60;
+	forward[2] += up[2] * 0.2;
+	fire_bfg(ent, start, forward, damage, 400, 1000);
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	start[2] += up[2] * 30;
+	forward[2] -= up[2] * 0.1;
+
+	start[0] += right[0] * 30;
+	start[1] += right[1] * 30;
+	start[2] += right[2] * 30;
+	forward[0] -= right[0] * 0.1;
+	forward[1] -= right[1] * 0.1;
+	forward[2] -= right[2] * 0.1;
+	fire_bfg(ent, start, forward, damage, 400, 1000);
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	start[0] -= right[0] * 60;
+	start[1] -= right[1] * 60;
+	start[2] -= right[2] * 60;
+	forward[0] += right[0] * 0.2;
+	forward[1] += right[1] * 0.2;
+	forward[2] += right[2] * 0.2;
+	fire_bfg(ent, start, forward, damage, 400, 1000);
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+	start[0] -= right[0] * 30;
+	start[1] -= right[1] * 30;
+	start[2] -= right[2] * 30;
+	forward[1] -= right[0] * 0.1;
+	forward[1] -= right[1] * 0.1;
+	forward[1] -= right[2] * 0.1;
+	tempHealth = ent->health;
+	ent->health = 5 + game.power;//placeholder for MOTG stats
+	if (ent->health > tempHealth) {
+		ent->health = tempHealth;
+	}
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);
