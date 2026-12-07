@@ -1054,7 +1054,7 @@ void swing_greatsword(edict_t* self, vec3_t start, vec3_t dir, int damage, int s
 	bfg->nextthink = level.time + FRAMETIME;
 	*/
 	bfg->think = G_FreeEdict;
-	bfg->nextthink = level.time + 0.25;
+	bfg->nextthink = level.time + 0.22;
 	bfg->teammaster = bfg;
 	bfg->teamchain = NULL;
 
@@ -1078,4 +1078,52 @@ void greatsword_think(edict_t* self)
 
 	ent = NULL;
 	self->nextthink = level.time + FRAMETIME;
+}
+
+void biggreatsword_touch(edict_t* self, edict_t* other, cplane_t* plane, csurface_t* surf)
+{
+	if (other == self->owner)
+		return;
+
+	T_Damage(other, self, self->owner, self->velocity, self->s.origin, plane->normal, 14 + (9 * game.power), 0, 0, MOD_SLIME);
+
+}
+
+void swing_biggreatsword(edict_t* self, vec3_t start, vec3_t dir, int damage, int speed, float damage_radius)
+{
+	edict_t* bfg;
+
+	bfg = G_Spawn();
+	VectorCopy(start, bfg->s.origin);
+	VectorCopy(dir, bfg->movedir);
+	vectoangles(dir, bfg->s.angles);
+	VectorScale(dir, speed, bfg->velocity);
+	bfg->movetype = MOVETYPE_FLYMISSILE;
+	bfg->clipmask = MASK_SHOT;
+	bfg->solid = SOLID_BBOX;
+	bfg->s.effects |= EF_BFG | EF_ANIM_ALLFAST;
+	VectorClear(bfg->mins);
+	VectorClear(bfg->maxs);
+	bfg->s.modelindex = gi.modelindex("sprites/s_bfg1.sp2");
+	bfg->owner = self;
+	bfg->touch = biggreatsword_touch;
+	bfg->nextthink = level.time + 8000 / speed;
+	bfg->think = G_FreeEdict;
+	bfg->radius_dmg = damage;
+	bfg->dmg_radius = damage_radius;
+	bfg->classname = "bfg blast";
+	bfg->s.sound = gi.soundindex("weapons/bfg__l1a.wav");
+	/*
+	bfg->think = bfg_think;
+	bfg->nextthink = level.time + FRAMETIME;
+	*/
+	bfg->think = G_FreeEdict;
+	bfg->nextthink = level.time + 0.22;
+	bfg->teammaster = bfg;
+	bfg->teamchain = NULL;
+
+	if (self->client)
+		check_dodge(self, bfg->s.origin, dir, speed);
+
+	gi.linkentity(bfg);
 }

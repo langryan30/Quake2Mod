@@ -835,7 +835,7 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 	//Ryan mod blaster and hyperblaster
 	if (game.stamina > 0  && !hyper) {//Broadsword
 		fire_blaster(ent, start, forward, damage, 1000, effect, hyper);
-		game.stamina -= 12;
+		game.stamina -= 10;
 	}
 	if (game.mana >= 5 && hyper) {//Fireballs
 		forward[2] += up[2] * 0.35;
@@ -1323,7 +1323,7 @@ SHOTGUN / SUPERSHOTGUN
 ======================================================================
 */
 
-void weapon_shotgun_fire (edict_t *ent)
+void weapon_shotgun_fire (edict_t *ent)//got Royal Knight's Claymore
 {
 	vec3_t		start;
 	vec3_t		forward, right;
@@ -1351,10 +1351,16 @@ void weapon_shotgun_fire (edict_t *ent)
 		kick *= 4;
 	}
 
-	if (deathmatch->value)
-		fire_shotgun (ent, start, forward, damage, kick, 500, 500, DEFAULT_DEATHMATCH_SHOTGUN_COUNT, MOD_SHOTGUN);
-	else
-		fire_shotgun (ent, start, forward, damage, kick, 500, 500, DEFAULT_SHOTGUN_COUNT, MOD_SHOTGUN);
+	if (deathmatch->value) {
+		fire_shotgun(ent, start, forward, damage, kick, 500, 500, DEFAULT_DEATHMATCH_SHOTGUN_COUNT, MOD_SHOTGUN);
+	}
+	else {
+		if (game.stamina > 0) {
+			swing_greatsword(ent, start, forward, damage, 600, 0);//this damage is defined in g_weapon.c speed was 400
+			game.stamina -= 15;
+			//fire_shotgun(ent, start, forward, damage, kick, 500, 500, DEFAULT_SHOTGUN_COUNT, MOD_SHOTGUN);
+		}
+	}
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);
@@ -1378,7 +1384,7 @@ void Weapon_Shotgun (edict_t *ent)
 }
 
 
-void weapon_supershotgun_fire (edict_t *ent)
+void weapon_supershotgun_fire (edict_t *ent)//Colossal Greatsword
 {
 	vec3_t		start;
 	vec3_t		forward, right;
@@ -1405,10 +1411,14 @@ void weapon_supershotgun_fire (edict_t *ent)
 	v[YAW]   = ent->client->v_angle[YAW] - 5;
 	v[ROLL]  = ent->client->v_angle[ROLL];
 	AngleVectors (v, forward, NULL, NULL);
-	fire_shotgun (ent, start, forward, damage, kick, DEFAULT_SHOTGUN_HSPREAD, DEFAULT_SHOTGUN_VSPREAD, DEFAULT_SSHOTGUN_COUNT/2, MOD_SSHOTGUN);
+	//fire_shotgun (ent, start, forward, damage, kick, DEFAULT_SHOTGUN_HSPREAD, DEFAULT_SHOTGUN_VSPREAD, DEFAULT_SSHOTGUN_COUNT/2, MOD_SSHOTGUN);
 	v[YAW]   = ent->client->v_angle[YAW] + 5;
 	AngleVectors (v, forward, NULL, NULL);
-	fire_shotgun (ent, start, forward, damage, kick, DEFAULT_SHOTGUN_HSPREAD, DEFAULT_SHOTGUN_VSPREAD, DEFAULT_SSHOTGUN_COUNT/2, MOD_SSHOTGUN);
+	if (game.stamina > 0) {
+		swing_biggreatsword(ent, start, forward, damage * 2, 800, 0);//this damage is defined in g_weapon.c speed was 400
+		game.stamina -= 22;
+	}
+	//fire_shotgun (ent, start, forward, damage, kick, DEFAULT_SHOTGUN_HSPREAD, DEFAULT_SHOTGUN_VSPREAD, DEFAULT_SSHOTGUN_COUNT/2, MOD_SSHOTGUN);
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);
@@ -1441,7 +1451,7 @@ RAILGUN
 ======================================================================
 */
 
-void weapon_railgun_fire (edict_t *ent)
+void weapon_railgun_fire (edict_t *ent)//fierce deity sword
 {
 	vec3_t		start;
 	vec3_t		forward, right;
@@ -1473,9 +1483,9 @@ void weapon_railgun_fire (edict_t *ent)
 
 	VectorSet(offset, 0, 7,  ent->viewheight-8);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
-	if (game.stamina >= 0 && game.mana >= 12) {
+	if (game.stamina > 0 && game.mana >= 12) {
 		fire_rail(ent, start, forward, damage, kick);
-		swing_greatsword(ent, start, forward, damage, 400, 0);//this damage is defined in g_weapon.c
+		swing_greatsword(ent, start, forward, damage, 600, 0);//this damage is defined in g_weapon.c
 		game.mana -= 12;
 		game.stamina -= 14;
 	}
