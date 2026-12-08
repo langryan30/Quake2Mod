@@ -488,14 +488,19 @@ void infantry_cock_gun (edict_t *self)
 	self->monsterinfo.pausetime = level.time + n * FRAMETIME;
 }
 
-void infantry_fire (edict_t *self)
+void infantry_fire(edict_t* self)
 {
-	InfantryMachineGun (self);
+	//Ryan add for disable spell
+	if (!game.paralyze) {
+
+	
+	InfantryMachineGun(self);
 
 	if (level.time >= self->monsterinfo.pausetime)
 		self->monsterinfo.aiflags &= ~AI_HOLD_FRAME;
 	else
 		self->monsterinfo.aiflags |= AI_HOLD_FRAME;
+	}
 }
 
 mframe_t infantry_frames_attack1 [] =
@@ -548,10 +553,14 @@ mmove_t infantry_move_attack2 = {FRAME_attak201, FRAME_attak208, infantry_frames
 
 void infantry_attack(edict_t *self)
 {
-	if (range (self, self->enemy) == RANGE_MELEE)
-		self->monsterinfo.currentmove = &infantry_move_attack2;
-	else
-		self->monsterinfo.currentmove = &infantry_move_attack1;
+	//RYan add here for paralyze spell
+	if (!game.paralyze) {
+
+		if (range(self, self->enemy) == RANGE_MELEE)
+			self->monsterinfo.currentmove = &infantry_move_attack2;
+		else
+			self->monsterinfo.currentmove = &infantry_move_attack1;
+	}
 }
 
 
