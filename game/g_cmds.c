@@ -1027,7 +1027,7 @@ void Cmd_GE_f(edict_t* ent) {
 	if (!ent)return;
 	game.darkEssence += 5000;
 }
-//Ryan add paralyze
+//Ryan add paralyze/spells
 void Cmd_Paralyze_f(edict_t* ent) {
 	if (!ent)return;
 	vec3_t	offset, start;
@@ -1044,6 +1044,16 @@ void Cmd_Paralyze_f(edict_t* ent) {
 	game.mana -= 20;
 }
 
+void Cmd_Heal_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.mana >= 17) {
+		ent->health += 25 + (4 * game.communion);
+		game.mana -= 17;
+	}
+	if (ent->health > ent->max_health) {
+		ent->health = ent->max_health;
+	}
+}
 
 /*
 =================
@@ -1150,6 +1160,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_GE_f(ent);
 	else if (Q_stricmp(cmd, "paralyze") == 0)
 		Cmd_Paralyze_f(ent);
+	else if (Q_stricmp(cmd, "heal") == 0)
+		Cmd_Heal_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
