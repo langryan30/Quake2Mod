@@ -318,6 +318,10 @@ typedef struct
 	short keepPower;
 	float endPBuff;
 	short checkFirstPBuff;
+
+	short keepCommunion;
+	float endCBuff;
+	short checkFirstCBuff;
 } game_locals_t;
 
 

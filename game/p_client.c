@@ -1886,6 +1886,18 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		}
 	}
 
+	//CommunionBuff
+	if (game.keepCommunion) {
+		if (game.checkFirstCBuff) {
+			game.endCBuff = level.time + 10;
+			game.checkFirstCBuff = NULL;
+		}
+		if (level.time > game.endCBuff) {
+			game.communion -= game.keepCommunion;
+			game.keepCommunion = NULL;
+		}
+	}
+
 
 }
 
