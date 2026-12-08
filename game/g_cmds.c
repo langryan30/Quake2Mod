@@ -1054,6 +1054,14 @@ void Cmd_Heal_f(edict_t* ent) {
 		ent->health = ent->max_health;
 	}
 }
+void Cmd_UP_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.mana >= 22) {
+		game.endMult = 2 * game.communion;
+		game.checkFirstEnd = 1;
+		game.mana -= 22;
+	}
+}
 
 /*
 =================
@@ -1162,6 +1170,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_Paralyze_f(ent);
 	else if (Q_stricmp(cmd, "heal") == 0)
 		Cmd_Heal_f(ent);
+	else if (Q_stricmp(cmd, "undyingPerserverence") == 0)
+		Cmd_UP_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

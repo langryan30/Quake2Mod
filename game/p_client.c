@@ -1667,6 +1667,8 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 	edict_t	*other;
 	int		i, j;
 	pmove_t	pm;
+	//ryan define end stam
+	float endStam;
 
 	level.current_entity = ent;
 	client = ent->client;
@@ -1838,11 +1840,21 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 
 	//Ryan update stamina and endurance
 	if (game.stamina < 100 + (25 * game.endurance)) {
-		game.tempStamina += 0.04f;
+		game.tempStamina += 0.04f * (game.endMult + 1);
 		if (game.tempStamina >= 1) {
 			game.stamina += 1;
 			game.tempStamina = 0;
 		}
+	}
+	//endMult for stamina spell
+	if (game.endMult) {
+		if (game.checkFirstEnd) {
+			game.endStam = level.time + 7;
+			game.checkFirstEnd = NULL;
+		}
+
+		if (level.time > game.endStam)
+			game.endMult = NULL;
 	}
 
 	if (game.mana < 40 + (15 * game.mind)) {
@@ -1861,6 +1873,8 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 			game.tempParalyze = 0;
 		}
 	}
+
+
 }
 
 

@@ -311,7 +311,9 @@ typedef struct
 	//Ryan add for spells
 	short paralyze;
 	float tempParalyze;
-
+	short endMult;
+	short checkFirstEnd;
+	float endStam;
 } game_locals_t;
 
 
