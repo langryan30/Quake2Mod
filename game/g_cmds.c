@@ -1063,6 +1063,17 @@ void Cmd_UP_f(edict_t* ent) {
 	}
 }
 
+void Cmd_PowerBuff_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.mana >= 33) {
+		game.power += (2 + game.communion);
+		game.keepPower = 2 + game.communion;
+		ent->health -= 12;
+		game.checkFirstPBuff = 1;
+		game.mana -= 33;
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1172,6 +1183,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_Heal_f(ent);
 	else if (Q_stricmp(cmd, "undyingPerserverence") == 0)
 		Cmd_UP_f(ent);
+	else if (Q_stricmp(cmd, "powerBuff") == 0)
+		Cmd_PowerBuff_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

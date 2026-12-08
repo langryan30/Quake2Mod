@@ -314,6 +314,10 @@ typedef struct
 	short endMult;
 	short checkFirstEnd;
 	float endStam;
+
+	short keepPower;
+	float endPBuff;
+	short checkFirstPBuff;
 } game_locals_t;
 
 

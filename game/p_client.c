@@ -1874,6 +1874,18 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		}
 	}
 
+	//PowerBuff
+	if (game.keepPower) {
+		if (game.checkFirstPBuff) {
+			game.endPBuff = level.time + 10;
+			game.checkFirstPBuff = NULL;
+		}
+		if (level.time > game.endPBuff) {
+			game.power -= game.keepPower;
+			game.keepPower = NULL;
+		}
+	}
+
 
 }
 
