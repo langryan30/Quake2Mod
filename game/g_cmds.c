@@ -1166,6 +1166,33 @@ void Cmd_BarbBoots_f(edict_t* ent) {
 	}
 }
 
+void Cmd_MageBoots_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.mbEquipped) {
+		game.communion -= 2;
+		game.mind -= 1;
+		game.mbEquipped = 0;
+		game.bootSlotTaken = 0;
+
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Unequipped the Mage Boots");
+		return;
+	}
+	if (!game.bootSlotTaken) {
+		game.mbEquipped = 1;
+		game.communion += 2;
+		game.mind += 1;
+		game.bootSlotTaken = 1;
+
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Equipped the Mage Boots");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Boots slot is taken.");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1283,6 +1310,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_BotG_f(ent);
 	else if (Q_stricmp(cmd, "BarbarianBoots") == 0)
 		Cmd_BarbBoots_f(ent);
+	else if (Q_stricmp(cmd, "MageBoots") == 0)
+		Cmd_MageBoots_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

@@ -330,6 +330,8 @@ typedef struct
 	short aotgMult;
 
 	short bbEquipped;
+
+	short mbEquipped;
 } game_locals_t;
 
 
