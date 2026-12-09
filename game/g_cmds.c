@@ -1094,6 +1094,7 @@ void Cmd_MagicBuff_f(edict_t* ent) {
 }
 
 //Ryan make armor sets - armor, helm, and boots
+//Boots
 void Cmd_BotG_f(edict_t* ent) {
 	if (!ent)return;
 	if (game.botgEquipped) {
@@ -1238,7 +1239,7 @@ void Cmd_AotG_f(edict_t* ent) {
 		ent->max_health = 100 * game.vigor;
 		game.stamina = 100 + (25 * game.endurance);
 		game.mana = 40 + (15 * game.mind);
-		gi.centerprintf(ent, "Unequipped Boots of the Gods");
+		gi.centerprintf(ent, "Unequipped Armor of the Gods");
 		return;
 	}
 	if (!game.armorSlotTaken) {
@@ -1250,7 +1251,7 @@ void Cmd_AotG_f(edict_t* ent) {
 		game.communion += 2;
 		game.mind += 2;
 		game.aotgMult += 2;
-		game.bootSlotTaken = 1;
+		game.armorSlotTaken = 1;
 
 		ent->health = 100 * game.vigor;
 		ent->max_health = 100 * game.vigor;
@@ -1344,6 +1345,50 @@ void Cmd_SuperArmor_f(edict_t* ent) {
 	}
 	else {
 		gi.centerprintf(ent, "Armor slot is taken.");
+	}
+}
+
+//Helms
+void Cmd_HotG_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.hotgEquipped) {
+		game.vigor -= 1;
+		game.endurance -= 1;
+		game.power -= 1;
+		game.skill -= 1;
+		game.communion -= 1;
+		game.mind -= 1;
+		game.aotgMult -= 1;
+		game.hotgEquipped = 0;
+		game.helmSlotTaken = 0;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		game.stamina = 100 + (25 * game.endurance);
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Unequipped Helm of the Gods");
+		return;
+	}
+	if (!game.helmSlotTaken) {
+		game.hotgEquipped = 1;
+		game.vigor += 1;
+		game.endurance += 1;
+		game.power += 1;
+		game.skill += 1;
+		game.communion += 1;
+		game.mind += 1;
+		game.aotgMult += 1;
+		game.helmSlotTaken = 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		game.stamina = 100 + (25 * game.endurance);
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Equipped Helm of the Gods");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Helm slot is taken.");
 	}
 }
 
@@ -1476,6 +1521,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_MageRobes_f(ent);
 	else if (Q_stricmp(cmd, "SuperArmor") == 0)
 		Cmd_SuperArmor_f(ent);
+	else if (Q_stricmp(cmd, "HotG") == 0)
+		Cmd_HotG_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
