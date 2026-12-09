@@ -1193,6 +1193,33 @@ void Cmd_MageBoots_f(edict_t* ent) {
 	}
 }
 
+void Cmd_SuperBoots_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.sbEquipped) {
+		game.vigor -= 3;
+		game.sbEquipped = 0;
+		game.bootSlotTaken = 0;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Unequipped the Super Boots");
+		return;
+	}
+	if (!game.bootSlotTaken) {
+		game.sbEquipped = 1;
+		game.vigor += 3;
+		game.bootSlotTaken = 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Equipped the Super Boots");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Boots slot is taken.");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1312,6 +1339,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_BarbBoots_f(ent);
 	else if (Q_stricmp(cmd, "MageBoots") == 0)
 		Cmd_MageBoots_f(ent);
+	else if (Q_stricmp(cmd, "SuperBoots") == 0)
+		Cmd_SuperBoots_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
