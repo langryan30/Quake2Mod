@@ -845,7 +845,7 @@ void Weapon_RocketLauncher_Fire (edict_t *ent)//STAFF OF THE BEARER
 	forward[1] -= right[1] * 0.1;
 	forward[1] -= right[2] * 0.1;
 	tempHealth = ent->health;
-	ent->health = 5 + game.power;//placeholder for MOTG stats
+	ent->health = 5 * (1 + (2 * game.aotgMult));//placeholder for MOTG stats
 	if (ent->health > tempHealth) {
 		ent->health = tempHealth;
 	}

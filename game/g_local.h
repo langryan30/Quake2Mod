@@ -322,6 +322,12 @@ typedef struct
 	short keepCommunion;
 	float endCBuff;
 	short checkFirstCBuff;
+
+
+	//Ryan add for armor sets
+	short bootSlotTaken;
+	short botgEquipped;
+	short aotgMult;
 } game_locals_t;
 
 

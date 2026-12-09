@@ -1093,6 +1093,47 @@ void Cmd_MagicBuff_f(edict_t* ent) {
 	}
 }
 
+//Ryan make armor sets - armor, helm, and boots
+void Cmd_BotG_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.botgEquipped) {
+		game.vigor -= 1;
+		game.endurance -= 1;
+		game.power -= 1;
+		game.skill -= 1;
+		game.communion -= 1;
+		game.mind -= 1;
+		game.aotgMult -= 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		game.stamina = 100 + (25 * game.endurance);
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Unequipped Boots of the Gods");
+		return;
+	}
+	if (!game.bootSlotTaken) {
+		game.botgEquipped = 1;
+		game.vigor += 1;
+		game.endurance += 1;
+		game.power += 1;
+		game.skill += 1;
+		game.communion += 1;
+		game.mind += 1;
+		game.aotgMult += 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		game.stamina = 100 + (25 * game.endurance);
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Equipped Boots of the Gods");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Boots slot is taken. Unequip the current boots to equip Boots of the Gods");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1206,6 +1247,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_PowerBuff_f(ent);
 	else if (Q_stricmp(cmd, "communionBuff") == 0)
 		Cmd_MagicBuff_f(ent);
+	else if (Q_stricmp(cmd, "BotG") == 0)
+		Cmd_BotG_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
