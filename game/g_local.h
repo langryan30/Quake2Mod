@@ -336,6 +336,7 @@ typedef struct
 	short baEquipped;
 
 	short mbEquipped;
+	short mrEquipped;
 
 	short sbEquipped;
 } game_locals_t;

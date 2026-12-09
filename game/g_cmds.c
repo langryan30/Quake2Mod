@@ -1293,6 +1293,33 @@ void Cmd_BarbArmor_f(edict_t* ent) {
 	}
 }
 
+void Cmd_MageRobes_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.mrEquipped) {
+		game.communion -= 3;
+		game.mind -= 2;
+		game.mrEquipped = 0;
+		game.armorSlotTaken = 0;
+
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Unequipped the Mage Robes");
+		return;
+	}
+	if (!game.armorSlotTaken) {
+		game.mrEquipped = 1;
+		game.communion += 3;
+		game.mind += 2;
+		game.armorSlotTaken = 1;
+
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Equipped the Mage Robes");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Armor slot is taken.");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1418,6 +1445,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_AotG_f(ent);
 	else if (Q_stricmp(cmd, "BarbarianArmor") == 0)
 		Cmd_BarbArmor_f(ent);
+	else if (Q_stricmp(cmd, "MageRobes") == 0)
+		Cmd_MageRobes_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
