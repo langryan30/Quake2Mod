@@ -1392,6 +1392,35 @@ void Cmd_HotG_f(edict_t* ent) {
 	}
 }
 
+void Cmd_BarbHelm_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.bhEquipped) {
+		game.power -= 2;
+		game.vigor -= 1;
+		game.bhEquipped = 0;
+		game.helmSlotTaken = 0;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Unequipped the Barbarian Helm");
+		return;
+	}
+	if (!game.helmSlotTaken) {
+		game.bhEquipped = 1;
+		game.power += 2;
+		game.vigor += 1;
+		game.helmSlotTaken = 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Equipped the Barbarian Helm");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Helm slot is taken.");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1523,6 +1552,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_SuperArmor_f(ent);
 	else if (Q_stricmp(cmd, "HotG") == 0)
 		Cmd_HotG_f(ent);
+	else if (Q_stricmp(cmd, "BarbarianHelm") == 0)
+		Cmd_BarbHelm_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
