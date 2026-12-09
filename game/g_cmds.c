@@ -1448,6 +1448,33 @@ void Cmd_MageHood_f(edict_t* ent) {
 	}
 }
 
+void Cmd_SuperHelm_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.shEquipped) {
+		game.vigor -= 3;
+		game.shEquipped = 0;
+		game.helmSlotTaken = 0;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Unequipped the Super Helm");
+		return;
+	}
+	if (!game.helmSlotTaken) {
+		game.shEquipped = 1;
+		game.vigor += 3;
+		game.helmSlotTaken = 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Equipped the Super Helm");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Helm slot is taken.");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1583,6 +1610,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_BarbHelm_f(ent);
 	else if (Q_stricmp(cmd, "MageHood") == 0)
 		Cmd_MageHood_f(ent);
+	else if (Q_stricmp(cmd, "SuperHelm") == 0)
+		Cmd_SuperHelm_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
