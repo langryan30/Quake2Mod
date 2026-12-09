@@ -326,7 +326,10 @@ typedef struct
 
 	//Ryan add for armor sets
 	short bootSlotTaken;
+	short armorSlotTaken;
+
 	short botgEquipped;
+	short aotgEquipped;
 	short aotgMult;
 
 	short bbEquipped;

@@ -1134,7 +1134,7 @@ void rocksling_touch(edict_t* self, edict_t* other, cplane_t* plane, csurface_t*
 		return;
 
 	T_Damage(other, self, self->owner, self->velocity, self->s.origin, plane->normal, 10 + (2 * game.communion), 0, 0, MOD_SLIME);
-	G_FreeEdict(self);
+	G_FreeEdict(self);//this makes it leave world on hit
 
 }
 

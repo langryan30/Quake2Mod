@@ -1220,6 +1220,50 @@ void Cmd_SuperBoots_f(edict_t* ent) {
 	}
 }
 
+//Armor
+void Cmd_AotG_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.aotgEquipped) {
+		game.vigor -= 2;
+		game.endurance -= 2;
+		game.power -= 2;
+		game.skill -= 2;
+		game.communion -= 2;
+		game.mind -= 2;
+		game.aotgMult -= 2;
+		game.aotgEquipped = 0;
+		game.armorSlotTaken = 0;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		game.stamina = 100 + (25 * game.endurance);
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Unequipped Boots of the Gods");
+		return;
+	}
+	if (!game.armorSlotTaken) {
+		game.aotgEquipped = 1;
+		game.vigor += 2;
+		game.endurance += 2;
+		game.power += 2;
+		game.skill += 2;
+		game.communion += 2;
+		game.mind += 2;
+		game.aotgMult += 2;
+		game.bootSlotTaken = 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		game.stamina = 100 + (25 * game.endurance);
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Equipped Armor of the Gods");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Armor slot is taken.");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1341,6 +1385,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_MageBoots_f(ent);
 	else if (Q_stricmp(cmd, "SuperBoots") == 0)
 		Cmd_SuperBoots_f(ent);
+	else if (Q_stricmp(cmd, "AotG") == 0)
+		Cmd_AotG_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
