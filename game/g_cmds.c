@@ -938,10 +938,10 @@ void Cmd_UpgradeVig_f(edict_t* ent)
 		game.upgradeMult += 1;
 		ent->health = 100 * game.vigor;
 		ent->max_health = 100 * game.vigor;
-		gi.dprintf("Upgraded Vigor!");
+		gi.dprintf("Upgraded Vigor!\n");
 	}
 	else {
-		gi.dprintf("Not enough dark essence to upgrade");
+		gi.dprintf("Not enough dark essence to upgrade\n");
 	}
 }
 
@@ -955,10 +955,10 @@ void Cmd_UpgradeEnd_f(edict_t* ent)
 		game.upgradeMult += 1;
 		//make edits when stamina is implemented
 		game.stamina = 100 + (25 * game.endurance);
-		gi.dprintf("Upgraded Endurance!");
+		gi.dprintf("Upgraded Endurance!\n");
 	}
 	else {
-		gi.dprintf("Not enough dark essence to upgrade");
+		gi.dprintf("Not enough dark essence to upgrade\n");
 	}
 }
 
@@ -970,11 +970,11 @@ void Cmd_UpgradeM_f(edict_t* ent)
 		game.mind += 1;
 		game.upgradeMult += 1;
 		//make edits when mana is implemented
-		gi.dprintf("Upgraded Mind!");
+		gi.dprintf("Upgraded Mind!\n");
 		game.mana = 40 + (15 * game.mind);
 	}
 	else {
-		gi.dprintf("Not enough dark essence to upgrade");
+		gi.dprintf("Not enough dark essence to upgrade\n");
 	}
 }
 
@@ -986,10 +986,10 @@ void Cmd_UpgradePow_f(edict_t* ent)
 		game.power += 1;
 		game.upgradeMult += 1;
 		
-		gi.dprintf("Upgraded Power!");
+		gi.dprintf("Upgraded Power!\n");
 	}
 	else {
-		gi.dprintf("Not enough dark essence to upgrade");
+		gi.dprintf("Not enough dark essence to upgrade\n");
 	}
 }
 
@@ -1001,10 +1001,10 @@ void Cmd_UpgradeSk_f(edict_t* ent)
 		game.skill += 1;
 		game.upgradeMult += 1;
 	
-		gi.dprintf("Upgraded Skill!");
+		gi.dprintf("Upgraded Skill!\n");
 	}
 	else {
-		gi.dprintf("Not enough dark essence to upgrade");
+		gi.dprintf("Not enough dark essence to upgrade\n");
 	}
 }
 
@@ -1016,10 +1016,10 @@ void Cmd_UpgradeCom_f(edict_t* ent)
 		game.communion += 1;
 		game.upgradeMult += 1;
 		//make edits when stamina is implemented
-		gi.dprintf("Upgraded Communion!");
+		gi.dprintf("Upgraded Communion!\n");
 	}
 	else {
-		gi.dprintf("Not enough dark essence to upgrade");
+		gi.dprintf("Not enough dark essence to upgrade\n");
 	}
 }
 
@@ -1104,6 +1104,8 @@ void Cmd_BotG_f(edict_t* ent) {
 		game.communion -= 1;
 		game.mind -= 1;
 		game.aotgMult -= 1;
+		game.botgEquipped = 0;
+		game.bootSlotTaken = 0;
 
 		ent->health = 100 * game.vigor;
 		ent->max_health = 100 * game.vigor;
@@ -1121,6 +1123,7 @@ void Cmd_BotG_f(edict_t* ent) {
 		game.communion += 1;
 		game.mind += 1;
 		game.aotgMult += 1;
+		game.bootSlotTaken = 1;
 
 		ent->health = 100 * game.vigor;
 		ent->max_health = 100 * game.vigor;
@@ -1130,7 +1133,36 @@ void Cmd_BotG_f(edict_t* ent) {
 		return;
 	}
 	else {
-		gi.centerprintf(ent, "Boots slot is taken. Unequip the current boots to equip Boots of the Gods");
+		gi.centerprintf(ent, "Boots slot is taken.");
+	}
+}
+
+void Cmd_BarbBoots_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.bbEquipped) {
+		game.power -= 2;
+		game.vigor -= 1;
+		game.bbEquipped = 0;
+		game.bootSlotTaken = 0;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Unequipped the Barbarian Boots");
+		return;
+	}
+	if (!game.bootSlotTaken) {
+		game.bbEquipped = 1;
+		game.power += 2;
+		game.vigor += 1;
+		game.bootSlotTaken = 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Equipped the Barbarian Boots");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Boots slot is taken.");
 	}
 }
 
@@ -1249,6 +1281,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_MagicBuff_f(ent);
 	else if (Q_stricmp(cmd, "BotG") == 0)
 		Cmd_BotG_f(ent);
+	else if (Q_stricmp(cmd, "BarbarianBoots") == 0)
+		Cmd_BarbBoots_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

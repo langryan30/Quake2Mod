@@ -328,6 +328,8 @@ typedef struct
 	short bootSlotTaken;
 	short botgEquipped;
 	short aotgMult;
+
+	short bbEquipped;
 } game_locals_t;
 
 
