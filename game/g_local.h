@@ -333,6 +333,7 @@ typedef struct
 	short aotgMult;
 
 	short bbEquipped;
+	short baEquipped;
 
 	short mbEquipped;
 

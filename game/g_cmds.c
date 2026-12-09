@@ -1264,6 +1264,35 @@ void Cmd_AotG_f(edict_t* ent) {
 	}
 }
 
+void Cmd_BarbArmor_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.baEquipped) {
+		game.power -= 3;
+		game.vigor -= 2;
+		game.baEquipped = 0;
+		game.armorSlotTaken = 0;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Unequipped the Barbarian Armor");
+		return;
+	}
+	if (!game.armorSlotTaken) {
+		game.baEquipped = 1;
+		game.power += 3;
+		game.vigor += 2;
+		game.armorSlotTaken = 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Equipped the Barbarian Armor");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Armor slot is taken.");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1387,6 +1416,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_SuperBoots_f(ent);
 	else if (Q_stricmp(cmd, "AotG") == 0)
 		Cmd_AotG_f(ent);
+	else if (Q_stricmp(cmd, "BarbarianArmor") == 0)
+		Cmd_BarbArmor_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
