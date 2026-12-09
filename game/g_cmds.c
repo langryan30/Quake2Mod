@@ -1320,6 +1320,33 @@ void Cmd_MageRobes_f(edict_t* ent) {
 	}
 }
 
+void Cmd_SuperArmor_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.saEquipped) {
+		game.vigor -= 5;
+		game.saEquipped = 0;
+		game.armorSlotTaken = 0;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Unequipped the Super Armor");
+		return;
+	}
+	if (!game.armorSlotTaken) {
+		game.saEquipped = 1;
+		game.vigor += 5;
+		game.armorSlotTaken = 1;
+
+		ent->health = 100 * game.vigor;
+		ent->max_health = 100 * game.vigor;
+		gi.centerprintf(ent, "Equipped the Super Armor");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Armor slot is taken.");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1447,6 +1474,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_BarbArmor_f(ent);
 	else if (Q_stricmp(cmd, "MageRobes") == 0)
 		Cmd_MageRobes_f(ent);
+	else if (Q_stricmp(cmd, "SuperArmor") == 0)
+		Cmd_SuperArmor_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
