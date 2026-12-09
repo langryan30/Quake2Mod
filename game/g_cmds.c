@@ -1040,8 +1040,12 @@ void Cmd_Paralyze_f(edict_t* ent) {
 
 	VectorSet(offset, 8, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	paralyze(ent, start, forward, 0, 400, 0);
-	game.mana -= 20;
+	
+	if (game.mana >= 20) {
+		paralyze(ent, start, forward, 0, 400, 0);
+		game.mana -= 20;
+		gi.centerprintf(ent, "Casted Disable Spell!");
+	}
 }
 
 void Cmd_Heal_f(edict_t* ent) {
@@ -1049,6 +1053,7 @@ void Cmd_Heal_f(edict_t* ent) {
 	if (game.mana >= 17) {
 		ent->health += 25 + (4 * game.communion);
 		game.mana -= 17;
+		gi.centerprintf(ent, "Casted Heal Spell!");
 	}
 	if (ent->health > ent->max_health) {
 		ent->health = ent->max_health;
@@ -1060,6 +1065,7 @@ void Cmd_UP_f(edict_t* ent) {
 		game.endMult = 2 * game.communion;
 		game.checkFirstEnd = 1;
 		game.mana -= 22;
+		gi.centerprintf(ent, "Casted Undying Perserverence!");
 	}
 }
 
@@ -1071,6 +1077,7 @@ void Cmd_PowerBuff_f(edict_t* ent) {
 		ent->health -= 12;
 		game.checkFirstPBuff = 1;
 		game.mana -= 33;
+		gi.centerprintf(ent, "Casted Power Buff Spell!");
 	}
 }
 
@@ -1082,6 +1089,7 @@ void Cmd_MagicBuff_f(edict_t* ent) {
 		ent->health -= 12;
 		game.checkFirstCBuff = 1;
 		game.mana -= 33;
+		gi.centerprintf(ent, "Casted Communion Buff Spell!");
 	}
 }
 
