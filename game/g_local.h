@@ -340,6 +340,7 @@ typedef struct
 
 	short mbEquipped;
 	short mrEquipped;
+	short mhEquipped;
 
 	short sbEquipped;
 	short saEquipped;

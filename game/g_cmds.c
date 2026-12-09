@@ -1421,6 +1421,33 @@ void Cmd_BarbHelm_f(edict_t* ent) {
 	}
 }
 
+void Cmd_MageHood_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.mhEquipped) {
+		game.communion -= 2;
+		game.mind -= 1;
+		game.mhEquipped = 0;
+		game.helmSlotTaken = 0;
+
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Unequipped the Mage Hood");
+		return;
+	}
+	if (!game.helmSlotTaken) {
+		game.mhEquipped = 1;
+		game.communion += 2;
+		game.mind += 1;
+		game.helmSlotTaken = 1;
+
+		game.mana = 40 + (15 * game.mind);
+		gi.centerprintf(ent, "Equipped the Mage Hood");
+		return;
+	}
+	else {
+		gi.centerprintf(ent, "Helm slot is taken.");
+	}
+}
+
 /*
 =================
 ClientCommand
@@ -1554,6 +1581,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_HotG_f(ent);
 	else if (Q_stricmp(cmd, "BarbarianHelm") == 0)
 		Cmd_BarbHelm_f(ent);
+	else if (Q_stricmp(cmd, "MageHood") == 0)
+		Cmd_MageHood_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
