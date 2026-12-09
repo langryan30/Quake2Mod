@@ -1475,6 +1475,56 @@ void Cmd_SuperHelm_f(edict_t* ent) {
 	}
 }
 
+//Show armor
+void Cmd_Armor_f(edict_t* ent) {
+	if (!ent)return;
+	char helm[20];
+	char armor[20];
+	char boots[20];
+	if (!game.bootSlotTaken) {
+		strcpy (boots, "Nothing equipped");//found in above code
+	}
+	else {
+		if (game.botgEquipped)
+			strcpy(boots, "Boots of the Gods");
+		else if (game.bbEquipped)
+			strcpy(boots, "Barbarian Boots");
+		else if (game.mbEquipped)
+			strcpy(boots, "Mage Boots");
+		else
+			strcpy(boots, "Super Boots");
+	}
+
+	if (!game.armorSlotTaken) {
+		strcpy(armor, "Nothing equipped");
+	}
+	else {
+		if (game.aotgEquipped)
+			strcpy(armor, "Armor of the Gods");
+		else if (game.baEquipped)
+			strcpy(armor, "Barbarian Armor");
+		else if (game.mrEquipped)
+			strcpy(armor, "Mage Robes");
+		else
+			strcpy(armor, "Super Armor");
+	}
+
+	if (!game.helmSlotTaken) {
+		strcpy(helm, "Nothing equipped");
+	}
+	else {
+		if (game.hotgEquipped)
+			strcpy(helm, "Helm of the Gods");
+		else if (game.bhEquipped)
+			strcpy(helm, "Barbarian Helm");
+		else if (game.mhEquipped)
+			strcpy(helm, "Mage Hood");
+		else
+			strcpy(helm, "Super Helm");
+	}
+	gi.centerprintf(ent, "Helm: %s\nArmor: %s\nBoots: %s\n", helm, armor, boots);
+}
+
 /*
 =================
 ClientCommand
@@ -1612,6 +1662,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_MageHood_f(ent);
 	else if (Q_stricmp(cmd, "SuperHelm") == 0)
 		Cmd_SuperHelm_f(ent);
+	else if (Q_stricmp(cmd, "armor") == 0)
+		Cmd_Armor_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

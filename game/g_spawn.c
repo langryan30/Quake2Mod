@@ -654,7 +654,7 @@ char *single_statusbar =
 // health
 "xv	0 "//was xv 0, xv 60 moves it left
 "hnum "
-"xv	50 "
+"xv	50 "//was xv 50
 "pic 0 "
 
 // ammo
