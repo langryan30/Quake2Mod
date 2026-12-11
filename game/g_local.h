@@ -345,6 +345,12 @@ typedef struct
 	short sbEquipped;
 	short saEquipped;
 	short shEquipped;
+
+	//Pick up dark essence again?
+	vec3_t bloodstain;
+	int lostDE;
+
+	short retrieve;
 } game_locals_t;
 
 

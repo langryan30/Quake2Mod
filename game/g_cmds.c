@@ -1525,6 +1525,24 @@ void Cmd_Armor_f(edict_t* ent) {
 	gi.centerprintf(ent, "Helm: %s\nArmor: %s\nBoots: %s\n", helm, armor, boots);
 }
 
+//Ryan check bloodstain stuff
+void Cmd_LE_f(edict_t* ent) {
+	if (!ent)return;
+	gi.centerprintf(ent, "Lost essence: %i", game.lostDE);
+}
+void Cmd_Retrieve_f(edict_t* ent) {
+	if (!ent)return;
+	if (game.retrieve) {
+		game.darkEssence += 2000;
+		gi.centerprintf(ent, "Retrieved 2000 essence");
+		game.retrieve = 0;
+	}
+	else {
+		gi.centerprintf(ent, "Can't retrieve essence");
+	}
+	//gi.centerprintf(ent, "Lost essence: %i", game.lostDE);
+}
+
 /*
 =================
 ClientCommand
@@ -1664,6 +1682,10 @@ void ClientCommand (edict_t *ent)
 		Cmd_SuperHelm_f(ent);
 	else if (Q_stricmp(cmd, "armor") == 0)
 		Cmd_Armor_f(ent);
+	else if (Q_stricmp(cmd, "le") == 0)
+		Cmd_LE_f(ent);
+	else if (Q_stricmp(cmd, "retrieve") == 0)
+		Cmd_Retrieve_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

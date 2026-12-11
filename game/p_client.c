@@ -500,6 +500,7 @@ player_die
 ==================
 */
 void player_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, vec3_t point)
+//Ryan try to figure out essence respawn
 {
 	int		n;
 
@@ -593,6 +594,10 @@ void player_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damag
 	self->deadflag = DEAD_DEAD;
 
 	gi.linkentity (self);
+	//Ryan trying to make bloodstain
+	//VectorCopy(self->move_origin, game.bloodstain);
+	game.lostDE = game.darkEssence;
+	game.darkEssence = 0;
 }
 
 //=======================================================================
@@ -692,9 +697,16 @@ void InitClientPersistant (gclient_t *client)
 
 void InitClientResp (gclient_t *client)
 {
+	//Ryan mod here for bloodstain?
 	memset (&client->resp, 0, sizeof(client->resp));
 	client->resp.enterframe = level.framenum;
 	client->resp.coop_respawn = client->pers;
+
+
+	//gi.dprintf("Player respawns");
+	//VectorCopy(client->origin, game.bloodstain);
+	//game.lostDE = game.darkEssence;
+	//game.darkEssence = 0;
 }
 
 /*
@@ -1065,6 +1077,10 @@ void CopyToBodyQue (edict_t *ent)
 
 void respawn (edict_t *self)
 {
+	//Ryan mod respawn?
+	//gi.dprintf("Respawn happens");
+	//game.darkEssence = 0;
+	//game.retrieve = 1;
 	if (deathmatch->value || coop->value)
 	{
 		// spectator's don't leave bodies
@@ -1197,7 +1213,8 @@ void PutClientInServer (edict_t *ent)
 	client_persistant_t	saved;
 	client_respawn_t	resp;
 
-
+	game.retrieve = 1;
+	game.darkEssence = 0;
 
 	// find a spawn point
 	// do it before setting health back up, so farthest
