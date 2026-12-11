@@ -368,12 +368,12 @@ void HelpScreen(edict_t* ent)
 		"Vigor affects health, Endurance affects stamina drained by weapons",
 		"Mind affects mana drained by magic, Communion affects proficiency with magic",
 		"Power and skill affect proficiency with large and swift weapons respectively",
-		"Dark Essence is gained when you kill an enemy",
-		"Blah",
-		"Blah",
-		"Blah",
-		"Blah",
-		"Blah");
+		"Dark Essence is gained when you kill an enemy, use to upgrade stats(command=upgradeStat)",
+		"5 new spells: z=Heal, x=Undying Perserverence, v=Power Buff, b=Com Buff, f=Disable",
+		"Use console to equip armor, 4 sets(God, Barbarian, Mage, and Super) with 3 pieces each",
+		"Commands are (A/H/B)otG, Barbarian(Boots,Armor,Helm), Super(Armor,Helm,Boots) and Mage(Robes,Hood,Boots)",
+		"Weapons rethemed into fantasy weapons, and scale with Skill, Power, and Communion",
+		"Use command 'retrieve' after dying to regain some lost DE");
 
 	gi.WriteByte(svc_layout);
 	gi.WriteString(string);
