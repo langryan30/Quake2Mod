@@ -999,10 +999,27 @@ void fire_bfg (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed, f
 //Ryan make greatsword
 void greatsword_touch(edict_t* self, edict_t* other, cplane_t* plane, csurface_t* surf)
 {
+	int damage;
+
 	if (other == self->owner)
 		return;
 
-	T_Damage(other, self, self->owner, self->velocity, self->s.origin, plane->normal, 10 + (7 * game.power), 0, 0, MOD_SLIME);
+
+	if (game.skill <= 5 && game.power <= 5) {
+		damage = 5 + (7 * game.skill) + (7 * game.power);
+	}
+	else if (game.skill > 5 && game.power > 5) {
+		damage = 75 + (3 * game.skill) + (3 * game.power);
+	}
+	else if (game.skill > 5) {
+		damage = 40 + (3 * game.skill) + (7 * game.power);
+	}
+	else {
+		damage = 40 + (7 * game.skill) + (3 * game.power);
+	}
+	
+
+	T_Damage(other, self, self->owner, self->velocity, self->s.origin, plane->normal, damage, 0, 0, MOD_SLIME);
 	// core explosion - prevents firing it into the wall/floor
 	/*
 	if (other->takedamage)

@@ -985,22 +985,11 @@ void Weapon_Blaster_Fire (edict_t *ent)
 {
 	int		damage;
 
-	if (deathmatch->value) {
-		damage = 15;
+	if (game.skill <= 7) {
+		damage = 7 + (6 * game.skill);
 	}
 	else {
-		if (game.skill <= 5 && game.power <= 5) {
-			damage = 5 + (5 * game.skill) + (5 * game.power);
-		}
-		else if (game.skill > 5 && game.power > 5){
-			damage = 55 + (2 * game.skill) + (2 * game.power);
-		}
-		else if (game.skill > 5){
-			damage = 30 + (2 * game.skill) + (5 * game.power);
-		}
-		else {
-			damage = 30 + (5 * game.skill) + (2 * game.power);
-		}
+		damage = 49 + (2 * game.skill);
 	}
 	Blaster_Fire (ent, vec3_origin, damage, false, EF_BLASTER);
 	ent->client->ps.gunframe++;
