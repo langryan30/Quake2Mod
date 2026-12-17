@@ -1533,8 +1533,9 @@ void Cmd_LE_f(edict_t* ent) {
 void Cmd_Retrieve_f(edict_t* ent) {
 	if (!ent)return;
 	if (game.retrieve) {
-		game.darkEssence += 2000;
-		gi.centerprintf(ent, "Retrieved 2000 essence");
+		int extrarec = 400 * (game.vigor + game.endurance + game.mind + game.power + game.skill + game.communion - 5);
+		game.darkEssence += 2000 + extrarec;
+		gi.centerprintf(ent, "Retrieved %i essence", 2000 + extrarec);
 		game.retrieve = 0;
 	}
 	else {
