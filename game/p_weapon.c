@@ -802,53 +802,58 @@ void Weapon_RocketLauncher_Fire (edict_t *ent)//STAFF OF THE BEARER
 
 	VectorSet(offset, 8, 8, ent->viewheight-8);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
-	fire_rocket (ent, start, forward, damage, 650, damage_radius, radius_damage);
+	if (game.mana >= 12)
+	{
+		fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
 		//start[0] += up[0] * 20;
 	//start[1] += up[1] * 20;
-	fire_rail(ent, start, forward, damage, 250);
-	start[2] += up[2] * 30;
-	forward[2] -= up[2] * 0.1;
-	fire_bfg(ent, start, forward, damage, 400, 1000);
-	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+		fire_rail(ent, start, forward, damage, 250);
+		start[2] += up[2] * 30;
+		forward[2] -= up[2] * 0.1;
+		fire_bfg(ent, start, forward, damage, 400, 1000);
+		fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
 
-	//start[0] -= up[0] * 40;
-	//start[1] -= up[1] * 40;
-	start[2] -= up[2] * 60;
-	forward[2] += up[2] * 0.2;
-	fire_bfg(ent, start, forward, damage, 400, 1000);
-	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+		//start[0] -= up[0] * 40;
+		//start[1] -= up[1] * 40;
+		start[2] -= up[2] * 60;
+		forward[2] += up[2] * 0.2;
+		fire_bfg(ent, start, forward, damage, 400, 1000);
+		fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
 
-	start[2] += up[2] * 30;
-	forward[2] -= up[2] * 0.1;
+		start[2] += up[2] * 30;
+		forward[2] -= up[2] * 0.1;
 
-	start[0] += right[0] * 30;
-	start[1] += right[1] * 30;
-	start[2] += right[2] * 30;
-	forward[0] -= right[0] * 0.1;
-	forward[1] -= right[1] * 0.1;
-	forward[2] -= right[2] * 0.1;
-	fire_bfg(ent, start, forward, damage, 400, 1000);
-	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+		start[0] += right[0] * 30;
+		start[1] += right[1] * 30;
+		start[2] += right[2] * 30;
+		forward[0] -= right[0] * 0.1;
+		forward[1] -= right[1] * 0.1;
+		forward[2] -= right[2] * 0.1;
+		fire_bfg(ent, start, forward, damage, 400, 1000);
+		fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
 
-	start[0] -= right[0] * 60;
-	start[1] -= right[1] * 60;
-	start[2] -= right[2] * 60;
-	forward[0] += right[0] * 0.2;
-	forward[1] += right[1] * 0.2;
-	forward[2] += right[2] * 0.2;
-	fire_bfg(ent, start, forward, damage, 400, 1000);
-	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
-	start[0] -= right[0] * 30;
-	start[1] -= right[1] * 30;
-	start[2] -= right[2] * 30;
-	forward[1] -= right[0] * 0.1;
-	forward[1] -= right[1] * 0.1;
-	forward[1] -= right[2] * 0.1;
-	tempHealth = ent->health;
-	ent->health = 5 * (1 + (2 * game.aotgMult));//placeholder for MOTG stats
-	if (ent->health > tempHealth) {
-		ent->health = tempHealth;
+		start[0] -= right[0] * 60;
+		start[1] -= right[1] * 60;
+		start[2] -= right[2] * 60;
+		forward[0] += right[0] * 0.2;
+		forward[1] += right[1] * 0.2;
+		forward[2] += right[2] * 0.2;
+		fire_bfg(ent, start, forward, damage, 400, 1000);
+		fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+		start[0] -= right[0] * 30;
+		start[1] -= right[1] * 30;
+		start[2] -= right[2] * 30;
+		forward[1] -= right[0] * 0.1;
+		forward[1] -= right[1] * 0.1;
+		forward[1] -= right[2] * 0.1;
+		tempHealth = ent->health;
+		ent->health = 5 * (1 + (2 * game.aotgMult));//placeholder for MOTG stats
+		if (ent->health > tempHealth) {
+			ent->health = tempHealth;
+		}
+		game.mana -= 12;
 	}
+	
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);

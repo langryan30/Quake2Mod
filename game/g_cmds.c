@@ -1074,7 +1074,12 @@ void Cmd_PowerBuff_f(edict_t* ent) {
 	if (game.mana >= 33) {
 		game.power += (2 + game.communion);
 		game.keepPower = 2 + game.communion;
-		ent->health -= 12;
+		if (ent->health > 12) {
+			ent->health -= 12;
+		}
+		else {
+			ent->health = 1;
+		}
 		game.checkFirstPBuff = 1;
 		game.mana -= 33;
 		gi.centerprintf(ent, "Casted Power Buff Spell!");
@@ -1086,7 +1091,12 @@ void Cmd_MagicBuff_f(edict_t* ent) {
 	if (game.mana >= 33) {
 		game.communion += 4;
 		game.keepCommunion = 4;
-		ent->health -= 12;
+		if (ent->health > 12) {
+			ent->health -= 12;
+		}
+		else {
+			ent->health = 1;
+		}
 		game.checkFirstCBuff = 1;
 		game.mana -= 33;
 		gi.centerprintf(ent, "Casted Communion Buff Spell!");
